@@ -7,10 +7,25 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="icon" href="./static/img/favicon.ico">
 	<style>
+		:root {
+			--bg: #0a0e14;
+			--card: #10161f;
+			--border: #1d2836;
+			--text: #d8dfe8;
+			--dim: #8b98a9;
+			--accent: #2ee6a8;
+			--cyan: #4cc3ff;
+			--mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+		}
+
 		* {
 			margin: 0;
 			padding: 0;
 			box-sizing: border-box;
+		}
+
+		html {
+			color-scheme: dark;
 		}
 
 		body {
@@ -18,48 +33,112 @@
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-			background: linear-gradient(120deg, #bd34fe, #e0321b 30%, #41d1ff 60%);
-			color: #fff;
-			text-align: center;
+			font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+			background-color: var(--bg);
+			background-image: radial-gradient(circle, rgba(46, 230, 168, 0.045) 1px, transparent 1px);
+			background-size: 26px 26px;
+			color: var(--text);
 			padding: 24px;
 		}
 
-		.box h1 {
-			font-size: clamp(64px, 16vw, 120px);
-			letter-spacing: -4px;
+		.terminal {
+			width: 100%;
+			max-width: 560px;
+			background: var(--card);
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			overflow: hidden;
+			box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+		}
+
+		.bar {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			padding: 11px 16px;
+			background: #0c121b;
+			border-bottom: 1px solid var(--border);
+		}
+
+		.dot {
+			width: 12px;
+			height: 12px;
+			border-radius: 50%;
+		}
+
+		.dot:nth-child(1) { background: #ff5f56; }
+		.dot:nth-child(2) { background: #ffbd2e; }
+		.dot:nth-child(3) { background: #27c93f; }
+
+		.bar span:last-child {
+			margin-left: 8px;
+			font-family: var(--mono);
+			font-size: 13px;
+			color: var(--dim);
+		}
+
+		.body {
+			padding: 36px 32px 40px;
+			font-family: var(--mono);
+		}
+
+		.body .cmd {
+			color: var(--dim);
+			font-size: 14px;
+		}
+
+		.body .cmd b {
+			color: var(--accent);
+		}
+
+		.body h1 {
+			margin-top: 14px;
+			font-size: clamp(48px, 12vw, 84px);
 			line-height: 1;
+			letter-spacing: -2px;
+			background: linear-gradient(120deg, var(--accent) 20%, var(--cyan));
+			-webkit-background-clip: text;
+			background-clip: text;
+			-webkit-text-fill-color: transparent;
 		}
 
-		.box p {
-			margin: 18px 0 32px;
-			font-size: 17px;
-			opacity: .9;
-		}
-
-		.box a {
-			display: inline-block;
-			padding: 12px 32px;
-			border-radius: 999px;
-			background: rgba(255, 255, 255, .18);
-			border: 1px solid rgba(255, 255, 255, .5);
-			color: #fff;
-			text-decoration: none;
+		.body p {
+			margin: 16px 0 28px;
+			font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
 			font-size: 15px;
-			transition: background-color .2s ease;
+			color: var(--dim);
 		}
 
-		.box a:hover {
-			background: rgba(255, 255, 255, .32);
+		.body a {
+			display: inline-block;
+			padding: 10px 26px;
+			border-radius: 8px;
+			border: 1px solid rgba(46, 230, 168, 0.3);
+			background: rgba(46, 230, 168, 0.09);
+			color: var(--accent);
+			font-size: 14px;
+			text-decoration: none;
+			transition: background-color 0.2s ease;
+		}
+
+		.body a:hover {
+			background: rgba(46, 230, 168, 0.18);
 		}
 	</style>
 </head>
 
 <body>
-	<div class="box">
-		<h1>404</h1>
-		<p>页面走丢了，去主页看看吧</p>
-		<a href="/">返回主页</a>
+	<div class="terminal">
+		<div class="bar">
+			<span class="dot"></span><span class="dot"></span><span class="dot"></span>
+			<span>haoliangjun@trail:~</span>
+		</div>
+		<div class="body">
+			<div class="cmd"><b>$</b> cat /this-page.html</div>
+			<h1>404</h1>
+			<p>cat: 页面走丢了：No such file or directory</p>
+			<a href="/">cd ~ 返回主页</a>
+		</div>
 	</div>
 </body>
 

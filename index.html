@@ -1,91 +1,152 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-mode="dark">
 
 <head>
 
 	<meta charset="utf-8">
 	<title id="page-title">皓亮君的主页</title>
 	<link rel="icon" id="page-favicon" href="./static/img/favicon.ico">
-	<meta id="page-description" name="description" content="一个务实的理想主义者">
-	<meta id="page-keywords" name="keywords" content="HaoLiangJun,皓亮君,皓亮君主页,皓亮君引导页">
+	<meta id="page-description" name="description" content="全栈程序员 · 耐力运动爱好者——写代码，也跑山海">
+	<meta id="page-keywords" name="keywords" content="HaoLiangJun,皓亮君,皓亮君主页,全栈开发,马拉松,户外徒步,摄影">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" id="theme-color-meta" content="#0a0e14">
 	<link rel="canonical" href="https://www.haoliangjun.com/">
+
+	<script>
+		/* 首帧前确定明暗模式，防止闪烁
+		   偏好三态：auto（默认，按本地时间 6-18 点浅色、其余深色）/ light / dark */
+		(function () {
+			try {
+				var pref = localStorage.getItem('mode');
+				if (pref !== 'auto' && pref !== 'light' && pref !== 'dark') {
+					pref = 'auto';
+				}
+				var effective = pref;
+				if (pref === 'auto') {
+					var h = new Date().getHours();
+					effective = (h >= 18 || h < 6) ? 'dark' : 'light';
+				}
+				var root = document.documentElement;
+				root.dataset.modePref = pref;
+				root.dataset.mode = effective;
+				/* 主题色同样首帧前恢复，防止闪烁 */
+				var a = localStorage.getItem('accent');
+				if (a === 'mint' || a === 'cyan' || a === 'violet' || a === 'orange' || a === 'rose') {
+					root.dataset.accent = a;
+				}
+			} catch (e) { /* 忽略 */ }
+		})();
+	</script>
 
 	<meta property="og:site_name" content="皓亮君的主页">
 	<meta property="og:type" content="website">
 	<meta property="og:title" content="皓亮君的主页">
-	<meta property="og:description" content="一个务实的理想主义者">
+	<meta property="og:description" content="全栈程序员 · 耐力运动爱好者——写代码，也跑山海">
 	<meta property="og:url" content="https://www.haoliangjun.com/">
 	<meta property="og:image" content="https://www.haoliangjun.com/static/img/logo.jpg">
 	<meta name="twitter:card" content="summary">
 
-	<link rel="preload" href="./static/fonts/Ubuntu-Regular.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="./static/css/style.css">
-	<link rel="stylesheet" href="./static/css/root.css">
 
 </head>
 
 <body>
-	<div id="zyyo-loading">
-		<div id="zyyo-loading-center">
+	<svg class="bg-route" viewBox="0 0 640 320" aria-hidden="true" focusable="false">
+		<path class="route-path" d="M40 280 C100 250, 120 190, 180 175 C240 160, 260 210, 320 185 C380 160, 390 95, 450 80 C505 66, 530 110, 590 95"/>
+		<circle cx="40" cy="280" r="4"/>
+		<circle class="route-end" cx="590" cy="95" r="4"/>
+	</svg>
+	<div class="page">
+
+		<header class="terminal-card hero">
+			<div class="terminal-bar">
+				<span class="dot dot-red" aria-hidden="true"></span>
+				<span class="dot dot-yellow" aria-hidden="true"></span>
+				<span class="dot dot-green" aria-hidden="true"></span>
+				<span class="terminal-title mono">haoliangjun@trail:~</span>
+				<div class="accent-switch" id="accent-switch" role="group" aria-label="主题色切换"></div>
+				<button class="mode-toggle" id="mode-toggle" aria-label="切换明暗模式" title="切换明暗模式"></button>
+			</div>
+			<div class="terminal-body">
+				<div class="hero-top">
+					<img class="hero-avatar" id="profile-avatar-img" src="./static/img/logo.jpg" alt="皓亮君的头像" width="96" height="96">
+					<div class="hero-id">
+						<h1 class="hero-name" id="welcome-name">皓亮君</h1>
+						<p class="hero-sub mono" id="profile-subrole">Full-Stack Developer · Endurance Athlete</p>
+					</div>
+				</div>
+				<p class="hero-cmd mono"><span class="prompt">$</span> whoami<span class="cursor" aria-hidden="true"></span></p>
+				<p class="hero-role" id="profile-role"></p>
+				<p class="hero-motto" id="profile-motto"></p>
+				<div class="hero-tags" id="profile-tags"></div>
+				<div class="social-links" id="social-links"></div>
+			</div>
+		</header>
+
+		<section class="section" aria-labelledby="stats-title">
+			<h2 class="section-title mono" id="stats-title"><span class="path-mark">~/</span>training.log</h2>
+			<div class="stats-grid" id="stats-container"></div>
+		</section>
+
+		<section class="section" aria-labelledby="photos-title">
+			<h2 class="section-title" id="photos-title"><span class="section-ico" data-icon="camera"></span>镜头里的世界<a class="section-more mono" id="photos-more" href="https://gallery.haoliangjun.com/">gallery →</a></h2>
+			<div class="photos-grid" id="photos-container"></div>
+		</section>
+
+		<section class="section" aria-labelledby="badges-title">
+			<h2 class="section-title" id="badges-title"><span class="section-ico" data-icon="code"></span>技术栈与装备</h2>
+			<div class="badge-group">
+				<span class="badge-label mono">tech</span>
+				<div class="badge-list" id="tech-badges"></div>
+			</div>
+			<div class="badge-group">
+				<span class="badge-label mono">gear</span>
+				<div class="badge-list" id="gear-badges"></div>
+			</div>
+		</section>
+
+		<section class="section" aria-labelledby="quote-title">
+			<h2 class="section-title mono" id="quote-title"><span class="prompt">$</span>fortune</h2>
+			<div class="quote-card">
+				<div class="quote-list" id="quote-list"></div>
+			</div>
+		</section>
+
+		<section class="section" aria-labelledby="projects-title">
+			<h2 class="section-title mono" id="projects-title"><span class="path-mark">~/</span>projects</h2>
+			<div id="categories-container"></div>
+		</section>
+
+		<section class="section" aria-labelledby="timeline-title">
+			<h2 class="section-title mono" id="timeline-title">$ git log <span class="path-mark">--build</span></h2>
+			<ul class="gitlog" id="line"></ul>
+		</section>
+
+		<div class="terminal-card snake-card" aria-hidden="true">
+			<div class="terminal-bar">
+				<span class="dot dot-red"></span>
+				<span class="dot dot-yellow"></span>
+				<span class="dot dot-green"></span>
+				<span class="terminal-title mono">snk --github-contribution-grid</span>
+			</div>
+			<div class="snake-body">
+				<img id="tanChiShe" src="./static/svg/snake-Dark.svg" alt="">
+			</div>
 		</div>
+
 	</div>
-	<div class="zyyo-filter"></div>
 
-	<div class="zyyo-main">
-		<div class="zyyo-left">
-			<div class="logo" id="profile-avatar">
-				<img id="profile-avatar-frame" alt="" aria-hidden="true" style="position: absolute;top:-15%;left:-10%;width: 120%; aspect-ratio: 1/1;">
-			</div>
-			<div class="left-div left-des" id="profile-info">
-			</div>
-			<div class="left-div left-tag" id="profile-tags">
-			</div>
-			<div class="left-div left-time">
-				<ul id="line">
-				</ul>
-			</div>
-		</div>
-		<div class="zyyo-right">
-			<header>
-				<div class="index-logo" id="index-logo" >
-					<img alt="" aria-hidden="true" style="position: absolute;top:-15%;left:-10%;width: 120%; aspect-ratio: 1/1;">
-				</div>
-				<div class="welcome">
-					<span class="gradientText" id="welcome-name">皓亮君</span>的个人主页
-				</div>
-				<div class="description" id="profile-role"></div>
-				<div class="description" id="profile-motto"></div>
+	<footer id="page-footer"></footer>
 
-				<div class="iconContainer" id="social-links">
-				</div>
-
-				<div class="mobile-tags" id="mobile-tags"></div>
-
-				<div class="tanChiShe" aria-hidden="true">
-					<img id="tanChiShe" src="./static/svg/snake-Light.svg" alt="">
-				</div>
-			</header>
-
-			<main id="categories-container">
-			</main>
-
-			<details class="mobile-timeline" id="mobile-timeline">
-				<summary>建站时间线</summary>
-				<ul id="line-mobile"></ul>
-			</details>
-		</div>
-	</div>
-	<footer id="page-footer">
-	</footer>
 	<div class="tc">
-		<div onclick="" class="tc-main">
-			<img class="tc-img" src="" alt="弹窗图片">
+		<div class="tc-main">
+			<img class="tc-img" src="" alt="微信赞赏码">
 		</div>
-
 	</div>
+
+	<script defer src="./static/js/config-loader.js"></script>
+	<script defer src="./static/js/script.js"></script>
+
 </body>
-<script defer src="./static/js/config-loader.js"></script>
-<script defer src="./static/js/script.js"></script>
 
 </html>

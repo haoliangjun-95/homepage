@@ -1,8 +1,8 @@
 {
   "site": {
     "title": "皓亮君的主页",
-    "description": "一个务实的理想主义者",
-    "keywords": "HaoLiangJun,皓亮君,皓亮君主页,皓亮君引导页",
+    "description": "全栈程序员 · 耐力运动爱好者——写代码，也跑山海",
+    "keywords": "HaoLiangJun,皓亮君,皓亮君主页,全栈开发,马拉松,户外徒步,摄影",
     "favicon": "./static/img/favicon.ico",
     "copyright": "皓亮君 © 2026",
     "icp": {
@@ -22,14 +22,41 @@
   },
   "profile": {
     "avatar": "./static/img/logo.jpg",
-    "avatarFrame": "./static/img/logokuang2.webp",
     "name": "皓亮君",
     "role": "一个喜欢读书、跑步和摄影的文艺程序员",
+    "subRole": "Full-Stack Developer · Endurance Athlete",
     "motto": "夫君子之行，静以修身，俭以养德。非淡泊无以明志，非宁静无以致远。夫学须静也!",
-    "location": "深圳市",
-    "organization": "江西省南昌市",
     "tags": ["INFJ", "摩羯座", "户外徒步", "马拉松", "摄影", "全栈开发"]
   },
+  "stats": [
+    { "icon": "medal", "label": "全马 PB", "value": "3:58:42", "unit": "" },
+    { "icon": "run", "label": "马拉松完赛", "value": 6, "unit": "场" },
+    { "icon": "route", "label": "年度跑量", "value": 1200, "unit": "km" },
+    { "icon": "mountain", "label": "徒步线路", "value": 12, "unit": "条" }
+  ],
+  "photos": {
+    "url": "https://gallery.haoliangjun.com/",
+    "items": [
+      { "title": "山野", "description": "徒步途中", "image": "" },
+      { "title": "赛道", "description": "马拉松瞬间", "image": "" },
+      { "title": "日常", "description": "街头光影", "image": "" }
+    ]
+  },
+  "badges": {
+    "tech": ["Java", "Spring Boot", "Vue.js", "JavaScript", "MySQL", "Redis", "Docker", "Nginx"],
+    "gear": ["索康尼 跑鞋", "Garmin 手表", "Sony 相机", "小鹰 背包", "捷安特 单车"]
+  },
+  "quotes": [
+    { "text": "Pain is inevitable. Suffering is optional.", "author": "村上春树《当我谈跑步时我谈些什么》" },
+    { "text": "Talk is cheap. Show me the code.", "author": "Linus Torvalds" },
+    { "text": "种一棵树最好的时间是十年前，其次是现在。", "author": "非洲谚语" },
+    { "text": "Stay hungry, stay foolish.", "author": "Steve Jobs" },
+    { "text": "Slow is smooth, smooth is fast.", "author": "Navy SEALs" },
+    { "text": "Simplicity is the ultimate sophistication.", "author": "Leonardo da Vinci" },
+    { "text": "千磨万击还坚劲，任尔东西南北风。", "author": "郑燮《竹石》" },
+    { "text": "The best way to predict the future is to invent it.", "author": "Alan Kay" },
+    { "text": "跑下去，天自己会亮。", "author": "佚名" }
+  ],
   "timeline": [
     { "date": "2026.6.13", "text": "搭建个人摄影集" },
     { "date": "2026.6.12", "text": "搭建微痕网站" },
@@ -77,15 +104,5 @@
       "id": "KFqltKSkJgQTGD9l",
       "ck": "KFqltKSkJgQTGD9l"
     }
-  },
-  "theme": {
-    "cookieExpireDays": 365,
-    "snakePath": "./static/svg/snake-",
-    "background": "./static/img/background2.jpg"
-  },
-  "fonts": [
-    { "family": "a", "url": "", "description": "中文字体（回落系统字体）" },
-    { "family": "b", "url": "./static/fonts/Ubuntu-Regular.woff2", "description": "英文字体" },
-    { "family": "title", "url": "./static/fonts/Pacifico-Regular.woff2", "description": "标题字体" }
-  ]
+  }
 }
