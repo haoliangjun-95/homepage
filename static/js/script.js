@@ -408,6 +408,8 @@ function initSceneToggle() {
     btn.textContent = SCENE_NAMES[scene] || scene;
     btn.setAttribute('aria-label', '意境：' + btn.textContent + '，点击选择');
     btn.title = btn.getAttribute('aria-label');
+    /* 标签页标题随意境变化 */
+    document.title = '皓亮君的主页 · ' + btn.textContent;
   }
 
   function renderPanel() {
@@ -680,6 +682,29 @@ function injectAnalytics() {
   }
 }
 
+/* 滚动进度墨线：顶端印色细线随卷轴展开 */
+function initScrollProgress() {
+  var bar = document.querySelector('.scroll-progress');
+  if (!bar) {
+    return;
+  }
+  var ticking = false;
+  function apply() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, (window.scrollY || 0) / max) : 0;
+    bar.style.width = (p * 100).toFixed(2) + '%';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(apply);
+    }
+  }, { passive: true });
+  apply();
+}
+
 /* 界面交互不依赖配置，DOM 就绪即初始化（面板/按钮即刻可用） */
 initAccentSwitch();
 /* 印色引导：未手动选过印色时，按当前意境落到本命印色 */
@@ -691,6 +716,7 @@ initSceneToggle();
 initMotes();
 initRipple();
 initParallax();
+initScrollProgress();
 
 CONFIG_READY.then(function () {
   if (!CONFIG.site) {

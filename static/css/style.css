@@ -1429,6 +1429,18 @@ html[data-scene="yi"][data-mode="dark"] .scene-sky {
     rgba(180, 148, 158, 0.1) 100%);
 }
 
+/* 滚动进度墨线 */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  z-index: 90;
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  pointer-events: none;
+}
+
 /* ============ 意境签名景物（诗人点睛元素） ============ */
 .scn {
   position: fixed;
