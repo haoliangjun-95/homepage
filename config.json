@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "皓亮君的主页",
-    "description": "全栈程序员 · 耐力运动爱好者——写代码，也跑山海",
+    "description": "一纸水墨——写代码，也跑山海",
     "keywords": "HaoLiangJun,皓亮君,皓亮君主页,全栈开发,马拉松,户外徒步,摄影",
     "favicon": "./static/img/favicon.ico",
     "copyright": "皓亮君 © 2026",
@@ -24,78 +24,311 @@
     "avatar": "./static/img/logo.jpg",
     "name": "皓亮君",
     "role": "一个喜欢读书、跑步和摄影的文艺程序员",
-    "subRole": "Full-Stack Developer · Endurance Athlete",
+    "subRole": "全栈为业 · 山水为好",
     "motto": "夫君子之行，静以修身，俭以养德。非淡泊无以明志，非宁静无以致远。夫学须静也!",
-    "tags": ["INFJ", "摩羯座", "户外徒步", "马拉松", "摄影", "全栈开发"]
+    "tags": [
+      "INFJ",
+      "摩羯座",
+      "户外徒步",
+      "马拉松",
+      "摄影",
+      "全栈开发"
+    ]
   },
   "stats": [
-    { "icon": "medal", "label": "全马 PB", "value": "3:58:42", "unit": "" },
-    { "icon": "run", "label": "马拉松完赛", "value": 6, "unit": "场" },
-    { "icon": "route", "label": "年度跑量", "value": 1200, "unit": "km" },
-    { "icon": "mountain", "label": "徒步线路", "value": 12, "unit": "条" }
+    {
+      "icon": "medal",
+      "label": "全马 PB",
+      "value": "3:58:42",
+      "unit": ""
+    },
+    {
+      "icon": "run",
+      "label": "马拉松完赛",
+      "value": 6,
+      "unit": "场"
+    },
+    {
+      "icon": "route",
+      "label": "年度跑量",
+      "value": 1200,
+      "unit": "km"
+    },
+    {
+      "icon": "mountain",
+      "label": "徒步线路",
+      "value": 12,
+      "unit": "条"
+    }
   ],
   "photos": {
     "url": "https://gallery.haoliangjun.com/",
     "items": [
-      { "title": "山野", "description": "徒步途中", "image": "" },
-      { "title": "赛道", "description": "马拉松瞬间", "image": "" },
-      { "title": "日常", "description": "街头光影", "image": "" }
+      {
+        "title": "山野",
+        "description": "徒步途中",
+        "image": ""
+      },
+      {
+        "title": "赛道",
+        "description": "马拉松瞬间",
+        "image": ""
+      },
+      {
+        "title": "日常",
+        "description": "街头光影",
+        "image": ""
+      }
     ]
   },
   "badges": {
-    "tech": ["Java", "Spring Boot", "Vue.js", "JavaScript", "MySQL", "Redis", "Docker", "Nginx"],
-    "gear": ["索康尼 跑鞋", "Garmin 手表", "Sony 相机", "小鹰 背包", "捷安特 单车"]
+    "tech": [
+      "Java",
+      "Spring Boot",
+      "Vue.js",
+      "JavaScript",
+      "MySQL",
+      "Redis",
+      "Docker",
+      "Nginx"
+    ],
+    "gear": [
+      "索康尼 跑鞋",
+      "Garmin 手表",
+      "Sony 相机",
+      "小鹰 背包",
+      "捷安特 单车"
+    ]
   },
   "quotes": [
-    { "text": "Pain is inevitable. Suffering is optional.", "author": "村上春树《当我谈跑步时我谈些什么》" },
-    { "text": "Talk is cheap. Show me the code.", "author": "Linus Torvalds" },
-    { "text": "种一棵树最好的时间是十年前，其次是现在。", "author": "非洲谚语" },
-    { "text": "Stay hungry, stay foolish.", "author": "Steve Jobs" },
-    { "text": "Slow is smooth, smooth is fast.", "author": "Navy SEALs" },
-    { "text": "Simplicity is the ultimate sophistication.", "author": "Leonardo da Vinci" },
-    { "text": "千磨万击还坚劲，任尔东西南北风。", "author": "郑燮《竹石》" },
-    { "text": "The best way to predict the future is to invent it.", "author": "Alan Kay" },
-    { "text": "跑下去，天自己会亮。", "author": "佚名" }
+    {
+      "text": "行到水穷处，坐看云起时。",
+      "author": "王维《终南别业》"
+    },
+    {
+      "text": "明月松间照，清泉石上流。",
+      "author": "王维《山居秋暝》"
+    },
+    {
+      "text": "空山不见人，但闻人语响。",
+      "author": "王维《鹿柴》"
+    },
+    {
+      "text": "深林人不知，明月来相照。",
+      "author": "王维《竹里馆》"
+    },
+    {
+      "text": "人闲桂花落，夜静春山空。",
+      "author": "王维《鸟鸣涧》"
+    },
+    {
+      "text": "白云回望合，青霭入看无。",
+      "author": "王维《终南山》"
+    },
+    {
+      "text": "木末芙蓉花，山中发红萼。",
+      "author": "王维《辛夷坞》"
+    },
+    {
+      "text": "泉声咽危石，日色冷青松。",
+      "author": "王维《过香积寺》"
+    },
+    {
+      "text": "漠漠水田飞白鹭，阴阴夏木啭黄鹂。",
+      "author": "王维《积雨辋川庄作》"
+    }
+  ],
+  "quotesWangbo": [
+    {
+      "text": "落霞与孤鹜齐飞，秋水共长天一色。",
+      "author": "王勃《滕王阁序》"
+    },
+    {
+      "text": "渔舟唱晚，响穷彭蠡之滨；雁阵惊寒，声断衡阳之浦。",
+      "author": "王勃《滕王阁序》"
+    },
+    {
+      "text": "潦水尽而寒潭清，烟光凝而暮山紫。",
+      "author": "王勃《滕王阁序》"
+    },
+    {
+      "text": "天高地迥，觉宇宙之无穷；兴尽悲来，识盈虚之有数。",
+      "author": "王勃《滕王阁序》"
+    },
+    {
+      "text": "关山难越，谁悲失路之人；萍水相逢，尽是他乡之客。",
+      "author": "王勃《滕王阁序》"
+    },
+    {
+      "text": "老当益壮，宁移白首之心；穷且益坚，不坠青云之志。",
+      "author": "王勃《滕王阁序》"
+    },
+    {
+      "text": "东隅已逝，桑榆非晚。",
+      "author": "王勃《滕王阁序》"
+    },
+    {
+      "text": "海内存知己，天涯若比邻。",
+      "author": "王勃《送杜少府之任蜀州》"
+    }
+  ],
+  "quotesLibai": [
+    {
+      "text": "长风破浪会有时，直挂云帆济沧海。",
+      "author": "李白《行路难》"
+    },
+    {
+      "text": "孤帆远影碧空尽，唯见长江天际流。",
+      "author": "李白《黄鹤楼送孟浩然之广陵》"
+    },
+    {
+      "text": "长风万里送秋雁，对此可以酣高楼。",
+      "author": "李白《宣州谢朓楼饯别校书叔云》"
+    },
+    {
+      "text": "举杯邀明月，对影成三人。",
+      "author": "李白《月下独酌》"
+    },
+    {
+      "text": "俱怀逸兴壮思飞，欲上青天揽明月。",
+      "author": "李白《宣州谢朓楼饯别校书叔云》"
+    },
+    {
+      "text": "两岸青山相对出，孤帆一片日边来。",
+      "author": "李白《望天门山》"
+    },
+    {
+      "text": "大鹏一日同风起，扶摇直上九万里。",
+      "author": "李白《上李邕》"
+    },
+    {
+      "text": "我寄愁心与明月，随君直到夜郎西。",
+      "author": "李白《闻王昌龄左迁龙标遥有此寄》"
+    },
+    {
+      "text": "人生得意须尽欢，莫使金樽空对月。",
+      "author": "李白《将进酒》"
+    }
   ],
   "timeline": [
-    { "date": "2026.6.13", "text": "搭建个人摄影集" },
-    { "date": "2026.6.12", "text": "搭建微痕网站" },
-    { "date": "2026.6.11", "text": "网站域名备案成功" },
-    { "date": "2026.6.6", "text": "搭建个人博客" },
-    { "date": "2026.6.6", "text": "搭建个人网站主页" }
+    {
+      "date": "2026.6.13",
+      "text": "搭建个人摄影集"
+    },
+    {
+      "date": "2026.6.12",
+      "text": "搭建微痕网站"
+    },
+    {
+      "date": "2026.6.11",
+      "text": "网站域名备案成功"
+    },
+    {
+      "date": "2026.6.6",
+      "text": "搭建个人博客"
+    },
+    {
+      "date": "2026.6.6",
+      "text": "搭建个人网站主页"
+    }
   ],
   "socialLinks": [
-    { "type": "github", "url": "https://github.com/haoliangjun-95", "tip": "Github", "popup": null },
-    { "type": "email", "url": "mailto:haoliangjun_95@163.com", "tip": "Mail", "popup": null },
-    { "type": "wechat", "url": "javascript:void(0)", "tip": "赞助", "popup": "./static/img/wxzsm.webp" }
+    {
+      "type": "github",
+      "url": "https://github.com/haoliangjun-95",
+      "tip": "Github",
+      "popup": null
+    },
+    {
+      "type": "email",
+      "url": "mailto:haoliangjun_95@163.com",
+      "tip": "Mail",
+      "popup": null
+    },
+    {
+      "type": "wechat",
+      "url": "javascript:void(0)",
+      "tip": "赞助",
+      "popup": "./static/img/wxzsm.webp"
+    }
   ],
   "categories": [
     {
-      "name": "个人网站",
+      "name": "自建小站",
       "icon": "site",
       "items": [
-        { "title": "微痕", "description": "博文为微信读书软件定制开发的笔记增强管理工具", "url": "https://weread.haoliangjun.com", "image": "./static/img/wemark.png" },
-        { "title": "个人摄影集", "description": "旅行过程中记录的碎片", "url": "https://gallery.haoliangjun.com/", "image": "./static/img/camera.png" },
-        { "title": "个人博客", "description": "碎碎念，随笔分享", "url": "https://blog.haoliangjun.com", "image": "./static/img/logo.jpg" },
-        { "title": "CSDN博客", "description": "早期写的Java技术博客", "url": "https://blog.csdn.net/ming19951224", "image": "./static/img/csdn.png" }
+        {
+          "title": "微痕",
+          "description": "博文为微信读书软件定制开发的笔记增强管理工具",
+          "url": "https://weread.haoliangjun.com",
+          "image": "./static/img/wemark.png"
+        },
+        {
+          "title": "个人摄影集",
+          "description": "旅行过程中记录的碎片",
+          "url": "https://gallery.haoliangjun.com/",
+          "image": "./static/img/camera.png"
+        },
+        {
+          "title": "个人博客",
+          "description": "碎碎念，随笔分享",
+          "url": "https://blog.haoliangjun.com",
+          "image": "./static/img/logo.jpg"
+        },
+        {
+          "title": "CSDN博客",
+          "description": "早期写的Java技术博客",
+          "url": "https://blog.csdn.net/ming19951224",
+          "image": "./static/img/csdn.png"
+        }
       ]
     },
     {
-      "name": "个人Github项目",
+      "name": "码上之作",
       "icon": "project",
       "items": [
-        { "title": "homepage", "description": "当前网站源代码，基于开源项目二次开发", "url": "https://github.com/haoliangjun-95/homepage", "image": "./static/img/homepage.png" },
-        { "title": "微痕", "description": "微站源代码", "url": "https://github.com/haoliangjun-95/weread-mark", "image": "./static/img/wemark.png" },
-        { "title": "SpringBoot学习", "description": "SpringBoot常用的框架入门学习", "url": "https://github.com/haoliangjun-95/springboot-master", "image": "./static/img/springboot.png" }
+        {
+          "title": "homepage",
+          "description": "当前网站源代码，基于开源项目二次开发",
+          "url": "https://github.com/haoliangjun-95/homepage",
+          "image": "./static/img/homepage.png"
+        },
+        {
+          "title": "微痕",
+          "description": "微站源代码",
+          "url": "https://github.com/haoliangjun-95/weread-mark",
+          "image": "./static/img/wemark.png"
+        },
+        {
+          "title": "SpringBoot学习",
+          "description": "SpringBoot常用的框架入门学习",
+          "url": "https://github.com/haoliangjun-95/springboot-master",
+          "image": "./static/img/springboot.png"
+        }
       ]
     },
     {
-      "name": "开源Github项目推荐",
+      "name": "他山之石",
       "icon": "github",
       "items": [
-        { "title": "photoprism", "description": "个人摄影集使用的同款，通过docker即可部署", "url": "https://github.com/photoprism/photoprism", "image": "./static/img/camera.png" },
-        { "title": "halo", "description": "个人博客同款", "url": "https://github.com/halo-dev/halo", "image": "./static/img/i1.png" },
-        { "title": "Pake", "description": "可把网站打包成.exe或.dmg桌面端应用", "url": "https://github.com/tw93/Pake", "image": "./static/img/i2.png" }
+        {
+          "title": "photoprism",
+          "description": "个人摄影集使用的同款，通过docker即可部署",
+          "url": "https://github.com/photoprism/photoprism",
+          "image": "./static/img/camera.png"
+        },
+        {
+          "title": "halo",
+          "description": "个人博客同款",
+          "url": "https://github.com/halo-dev/halo",
+          "image": "./static/img/i1.png"
+        },
+        {
+          "title": "Pake",
+          "description": "可把网站打包成.exe或.dmg桌面端应用",
+          "url": "https://github.com/tw93/Pake",
+          "image": "./static/img/i2.png"
+        }
       ]
     }
   ],
@@ -103,6 +336,190 @@
     "51la": {
       "id": "KFqltKSkJgQTGD9l",
       "ck": "KFqltKSkJgQTGD9l"
+    }
+  },
+  "quotesMeng": [
+    {
+      "text": "野旷天低树，江清月近人。",
+      "author": "孟浩然《宿建德江》"
+    },
+    {
+      "text": "气蒸云梦泽，波撼岳阳城。",
+      "author": "孟浩然《望洞庭湖赠张丞相》"
+    },
+    {
+      "text": "待到重阳日，还来就菊花。",
+      "author": "孟浩然《过故人庄》"
+    },
+    {
+      "text": "绿树村边合，青山郭外斜。",
+      "author": "孟浩然《过故人庄》"
+    },
+    {
+      "text": "春眠不觉晓，处处闻啼鸟。",
+      "author": "孟浩然《春晓》"
+    },
+    {
+      "text": "岩扉松径长寂寥，惟有幽人自来去。",
+      "author": "孟浩然《夜归鹿门歌》"
+    },
+    {
+      "text": "愁因薄暮起，兴是清秋发。",
+      "author": "孟浩然《秋登兰山寄张五》"
+    },
+    {
+      "text": "当路谁相假，知音世所稀。",
+      "author": "孟浩然《留别王维》"
+    }
+  ],
+  "quotesTao": [
+    {
+      "text": "采菊东篱下，悠然见南山。",
+      "author": "陶渊明《饮酒·其五》"
+    },
+    {
+      "text": "久在樊笼里，复得返自然。",
+      "author": "陶渊明《归园田居·其一》"
+    },
+    {
+      "text": "此中有真意，欲辨已忘言。",
+      "author": "陶渊明《饮酒·其五》"
+    },
+    {
+      "text": "及时当勉励，岁月不待人。",
+      "author": "陶渊明《杂诗》"
+    },
+    {
+      "text": "盛年不重来，一日难再晨。",
+      "author": "陶渊明《杂诗》"
+    },
+    {
+      "text": "衣沾不足惜，但使愿无违。",
+      "author": "陶渊明《归园田居·其三》"
+    },
+    {
+      "text": "落地为兄弟，何必骨肉亲。",
+      "author": "陶渊明《杂诗》"
+    }
+  ],
+  "quotesDu": [
+    {
+      "text": "会当凌绝顶，一览众山小。",
+      "author": "杜甫《望岳》"
+    },
+    {
+      "text": "无边落木萧萧下，不尽长江滚滚来。",
+      "author": "杜甫《登高》"
+    },
+    {
+      "text": "星垂平野阔，月涌大江流。",
+      "author": "杜甫《旅夜书怀》"
+    },
+    {
+      "text": "露从今夜白，月是故乡明。",
+      "author": "杜甫《月夜忆舍弟》"
+    },
+    {
+      "text": "安得广厦千万间，大庇天下寒士俱欢颜。",
+      "author": "杜甫《茅屋为秋风所破歌》"
+    },
+    {
+      "text": "读书破万卷，下笔如有神。",
+      "author": "杜甫《奉赠韦左丞丈二十二韵》"
+    },
+    {
+      "text": "语不惊人死不休。",
+      "author": "杜甫《江上值水如海势聊短述》"
+    }
+  ],
+  "quotesSu": [
+    {
+      "text": "大江东去，浪淘尽，千古风流人物。",
+      "author": "苏轼《念奴娇·赤壁怀古》"
+    },
+    {
+      "text": "一蓑烟雨任平生。",
+      "author": "苏轼《定风波》"
+    },
+    {
+      "text": "回首向来萧瑟处，归去，也无风雨也无晴。",
+      "author": "苏轼《定风波》"
+    },
+    {
+      "text": "人有悲欢离合，月有阴晴圆缺，此事古难全。",
+      "author": "苏轼《水调歌头》"
+    },
+    {
+      "text": "腹有诗书气自华。",
+      "author": "苏轼《和董传留别》"
+    },
+    {
+      "text": "此心安处是吾乡。",
+      "author": "苏轼《定风波·南海归赠王定国侍人寓娘》"
+    },
+    {
+      "text": "一点浩然气，千里快哉风。",
+      "author": "苏轼《水调歌头·黄州快哉亭赠张偓佺》"
+    },
+    {
+      "text": "且将新火试新茶，诗酒趁年华。",
+      "author": "苏轼《望江南·超然台作》"
+    }
+  ],
+  "quotesXin": [
+    {
+      "text": "众里寻他千百度，蓦然回首，那人却在，灯火阑珊处。",
+      "author": "辛弃疾《青玉案·元夕》"
+    },
+    {
+      "text": "醉里挑灯看剑，梦回吹角连营。",
+      "author": "辛弃疾《破阵子》"
+    },
+    {
+      "text": "了却君王天下事，赢得生前身后名。",
+      "author": "辛弃疾《破阵子》"
+    },
+    {
+      "text": "想当年，金戈铁马，气吞万里如虎。",
+      "author": "辛弃疾《永遇乐·京口北固亭怀古》"
+    },
+    {
+      "text": "青山遮不住，毕竟东流去。",
+      "author": "辛弃疾《菩萨蛮·书江西造口壁》"
+    },
+    {
+      "text": "我见青山多妩媚，料青山见我应如是。",
+      "author": "辛弃疾《贺新郎》"
+    },
+    {
+      "text": "稻花香里说丰年，听取蛙声一片。",
+      "author": "辛弃疾《西江月·夜行黄沙道中》"
+    }
+  ],
+  "sceneProfiles": {
+    "wangwei": {
+      "subRole": "全栈为业 · 山水为好"
+    },
+    "wangbo": {
+      "subRole": "全栈为业 · 秋水长天"
+    },
+    "libai": {
+      "subRole": "全栈为业 · 长风万里"
+    },
+    "meng": {
+      "subRole": "全栈为业 · 烟渚为栖"
+    },
+    "tao": {
+      "subRole": "全栈为业 · 东篱寄怀"
+    },
+    "du": {
+      "subRole": "全栈为业 · 山河为志"
+    },
+    "su": {
+      "subRole": "全栈为业 · 江海自适"
+    },
+    "xin": {
+      "subRole": "全栈为业 · 灯火寄侠"
     }
   }
 }

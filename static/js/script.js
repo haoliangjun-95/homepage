@@ -8,14 +8,22 @@ function renderPage() {
   document.getElementById('page-keywords').content = site.keywords;
 
   console.log('%c' + site.console.copyright,
-    'background-color: #b388ff; color: #0a0e14; font-size: 24px; font-weight: bold; padding: 10px;');
+    'background-color: #b23b32; color: #f7f2e6; font-size: 24px; font-weight: bold; padding: 10px;');
   site.console.cat.forEach(function (line) {
-    console.log('%c' + line, 'color: #b388ff; font-size: 20px;');
+    console.log('%c' + line, 'color: #b23b32; font-size: 20px;');
   });
 
   /* hero */
   document.getElementById('profile-avatar-img').src = profile.avatar;
-  document.getElementById('welcome-name').textContent = profile.name;
+  /* 名字逐字墨显 */
+  var nameEl = document.getElementById('welcome-name');
+  nameEl.innerHTML = profile.name.split('').map(function (ch, i) {
+    return '<span class="ink-char" style="animation-delay:' + (0.35 + i * 0.16) + 's">' + ch + '</span>';
+  }).join('');
+  var heroSeal = document.getElementById('hero-seal');
+  if (heroSeal) {
+    heroSeal.textContent = profile.name;
+  }
   document.getElementById('profile-subrole').textContent = profile.subRole;
   document.getElementById('profile-role').textContent = profile.role;
   document.getElementById('profile-motto').textContent = profile.motto;
@@ -94,15 +102,15 @@ function renderPage() {
         '<img class="project-thumb" src="' + item.image + '" alt="' + item.title + '" loading="lazy"></a>';
     });
     categoriesHtml += '<div class="category">' +
-      '<div class="cat-title"><span class="path-mark">~/</span>' + icon + cat.name + '</div>' +
+      '<div class="cat-title">' + icon + cat.name + '</div>' +
       '<div class="project-list">' + itemsHtml + '</div></div>';
   });
   document.getElementById('categories-container').innerHTML = categoriesHtml;
 
-  /* 时间线 git log 风 */
+  /* 记事（中式墨点时间线） */
   var lineHtml = '';
   CONFIG.timeline.forEach(function (item) {
-    lineHtml += '<li><span class="gl-dot" aria-hidden="true"></span><span class="gl-date">' + item.date + '</span><span class="gl-text">' + item.text + '</span></li>';
+    lineHtml += '<li><span class="cr-dot" aria-hidden="true"></span><span class="cr-date">' + item.date + '</span><span class="cr-text">' + item.text + '</span></li>';
   });
   document.getElementById('line').innerHTML = lineHtml;
 
@@ -150,11 +158,11 @@ function initCountUp() {
 
 /* 主题色切换：色点在 hero 终端栏，选择存 localStorage */
 var ACCENTS = [
-  { id: 'violet', color: '#b388ff', name: '紫' },
-  { id: 'mint', color: '#2ee6a8', name: '薄荷绿' },
-  { id: 'cyan', color: '#53d8ff', name: '青' },
-  { id: 'orange', color: '#ff9e64', name: '橙' },
-  { id: 'rose', color: '#ff6e9c', name: '玫红' }
+  { id: 'zhusha', color: '#b23b32', name: '朱砂' },
+  { id: 'daiqing', color: '#33607d', name: '黛青' },
+  { id: 'zhuqing', color: '#46744f', name: '竹青' },
+  { id: 'tenghuang', color: '#a8842f', name: '藤黄' },
+  { id: 'zitan', color: '#7d4a66', name: '紫檀' }
 ];
 
 function initAccentSwitch() {
@@ -167,7 +175,7 @@ function initAccentSwitch() {
   if (valid) {
     root.dataset.accent = saved;
   }
-  var current = root.dataset.accent || 'violet';
+  var current = root.dataset.accent || 'zhusha';
   var wrap = document.getElementById('accent-switch');
   ACCENTS.forEach(function (a) {
     var btn = document.createElement('button');
@@ -210,7 +218,7 @@ function applyMode(pref) {
   root.dataset.mode = effectiveMode(pref);
   var meta = document.getElementById('theme-color-meta');
   if (meta) {
-    meta.content = root.dataset.mode === 'light' ? '#f5f7fa' : '#0a0e14';
+    meta.content = root.dataset.mode === 'light' ? '#f4efe4' : '#15161a';
   }
 }
 
@@ -229,9 +237,9 @@ function initModeToggle() {
   var root = document.documentElement;
   var NEXT = { auto: 'light', light: 'dark', dark: 'auto' };
   var LABEL = {
-    auto: '自动模式（6:00-18:00 浅色，18:00-6:00 深色）',
-    light: '浅色模式',
-    dark: '深色模式'
+    auto: '自动模式（6:00-18:00 宣纸，18:00-6:00 夜墨）',
+    light: '宣纸模式',
+    dark: '夜墨模式'
   };
 
   function render() {
@@ -261,9 +269,23 @@ function initModeToggle() {
   render();
 }
 
-/* 名言 fortune：渲染配置里的全部名言，按配置顺序 */
+/* 名言/诗句：按意境场景渲染（王维诗 / 王勃骈句） */
+/* 诗句：按意境场景渲染八位诗人的句子 */
+var QUOTE_KEYS = {
+  wangwei: 'quotes',
+  wangbo: 'quotesWangbo',
+  libai: 'quotesLibai',
+  meng: 'quotesMeng',
+  tao: 'quotesTao',
+  du: 'quotesDu',
+  su: 'quotesSu',
+  xin: 'quotesXin'
+};
+
 function renderQuotes() {
-  var quotes = CONFIG.quotes || [];
+  var scene = document.documentElement.dataset.scene;
+  var key = QUOTE_KEYS[scene] || 'quotes';
+  var quotes = (CONFIG[key] && CONFIG[key].length) ? CONFIG[key] : (CONFIG.quotes || []);
   var section = document.getElementById('quote-title');
   if (!quotes.length) {
     if (section) {
@@ -271,11 +293,198 @@ function renderQuotes() {
     }
     return;
   }
+  if (section) {
+    section.parentElement.style.display = '';
+  }
   var html = '';
   quotes.forEach(function (q) {
-    html += '<div class="quote-item"><p class="quote-text">' + q.text + '</p><p class="quote-author mono">' + q.author + '</p></div>';
+    html += '<div class="quote-item"><p class="quote-text">' + q.text + '</p><p class="quote-author">' + q.author + '</p></div>';
   });
   document.getElementById('quote-list').innerHTML = html;
+}
+
+/* 意境档案：副题随意境切换 */
+function applySceneProfile() {
+  var scene = document.documentElement.dataset.scene;
+  var profiles = CONFIG.sceneProfiles || {};
+  var p = profiles[scene];
+  var el = document.getElementById('profile-subrole');
+  if (el) {
+    el.textContent = (p && p.subRole) || CONFIG.profile.subRole;
+  }
+}
+
+/* 意境切换：八位诗人循环 */
+var SCENE_NAMES = {
+  wangwei: '山水',
+  wangbo: '落霞',
+  libai: '江月',
+  meng: '烟渚',
+  tao: '东篱',
+  du: '望岳',
+  su: '大江',
+  xin: '灯火'
+};
+
+function initSceneToggle() {
+  var root = document.documentElement;
+  var btn = document.getElementById('scene-toggle');
+  if (!btn) {
+    return;
+  }
+  var ORDER = ['wangwei', 'wangbo', 'libai', 'meng', 'tao', 'du', 'su', 'xin'];
+
+  function render() {
+    var scene = root.dataset.scene || 'wangbo';
+    btn.textContent = SCENE_NAMES[scene] || scene;
+    var label = '当前意境：' + btn.textContent + '，点击切换';
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+  }
+
+  btn.addEventListener('click', function () {
+    var cur = root.dataset.scene || 'wangbo';
+    var idx = ORDER.indexOf(cur);
+    root.dataset.scene = ORDER[(idx + 1) % ORDER.length];
+    try {
+      localStorage.setItem('scene', root.dataset.scene);
+    } catch (e) { /* 忽略 */ }
+    if (window.CONFIG && CONFIG.site) {
+      renderQuotes();
+      applySceneProfile();
+      observeReveals('.quote-item');
+    }
+    if (window.InkFX && InkFX.setScene) {
+      InkFX.setScene(root.dataset.scene);
+    }
+    render();
+  });
+
+  render();
+}
+
+/* 滚动晕入：板块元素进入视口时墨晕显现（可重复用于新渲染的元素） */
+var revealIO = null;
+
+function getRevealIO() {
+  if (!revealIO) {
+    revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+  }
+  return revealIO;
+}
+
+function observeReveals(selector) {
+  if (!('IntersectionObserver' in window)) {
+    return;
+  }
+  document.querySelectorAll(selector).forEach(function (el) {
+    if (!el.classList.contains('reveal')) {
+      el.classList.add('reveal');
+      getRevealIO().observe(el);
+    }
+  });
+}
+
+function initReveal() {
+  observeReveals('.stat-card, .photo-card, .badge-group, .project-card, .chronicle li, .quote-item');
+}
+
+/* 墨息粒子：生成一组缓缓上升的墨点 */
+function initMotes() {
+  var wrap = document.getElementById('ink-motes');
+  if (!wrap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+  var MOTES = [
+    { left: 6, size: 7, dur: 24, delay: -3, sway: 34 },
+    { left: 13, size: 5, dur: 19, delay: -11, sway: -26 },
+    { left: 21, size: 8, dur: 28, delay: -7, sway: 18 },
+    { left: 29, size: 4, dur: 17, delay: -15, sway: -38 },
+    { left: 36, size: 6, dur: 22, delay: -1, sway: 42 },
+    { left: 44, size: 9, dur: 30, delay: -19, sway: -22 },
+    { left: 52, size: 5, dur: 18, delay: -9, sway: 30 },
+    { left: 60, size: 7, dur: 26, delay: -14, sway: -34 },
+    { left: 67, size: 4, dur: 16, delay: -5, sway: 24 },
+    { left: 74, size: 8, dur: 27, delay: -21, sway: -18 },
+    { left: 81, size: 6, dur: 21, delay: -12, sway: 36 },
+    { left: 88, size: 5, dur: 23, delay: -2, sway: -30 },
+    { left: 94, size: 7, dur: 25, delay: -17, sway: 20 },
+    { left: 98, size: 4, dur: 20, delay: -8, sway: -24 }
+  ];
+  MOTES.forEach(function (m) {
+    var s = document.createElement('span');
+    s.className = 'mote';
+    s.style.left = m.left + '%';
+    s.style.width = m.size + 'px';
+    s.style.height = m.size + 'px';
+    s.style.animationDuration = m.dur + 's';
+    s.style.animationDelay = m.delay + 's';
+    s.style.setProperty('--sway', m.sway + 'px');
+    wrap.appendChild(s);
+  });
+}
+
+/* 点击晕墨涟漪 */
+function initRipple() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+  document.addEventListener('pointerdown', function (e) {
+    var r = document.createElement('span');
+    r.className = 'ink-ripple';
+    r.style.left = e.clientX + 'px';
+    r.style.top = e.clientY + 'px';
+    var size = 180 + Math.round(Math.random() * 120);
+    r.style.width = size + 'px';
+    r.style.height = size + 'px';
+    r.addEventListener('animationend', function () {
+      r.remove();
+    });
+    document.body.appendChild(r);
+  });
+}
+
+/* 滚动视差：墨雾/远山/墨浪随滚动缓移 */
+function initParallax() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+  var flow = document.querySelector('.ink-flow');
+  var clouds = document.querySelector('.ink-clouds');
+  var mountains = document.querySelector('.ink-mountains');
+  var waves = document.querySelector('.ink-waves');
+  var ticking = false;
+
+  function apply() {
+    var y = window.scrollY || 0;
+    if (flow) {
+      flow.style.transform = 'translateY(' + (y * -0.06) + 'px)';
+    }
+    if (clouds) {
+      clouds.style.transform = 'translateY(' + (y * 0.03) + 'px)';
+    }
+    if (mountains) {
+      mountains.style.transform = 'translateY(' + (y * 0.08) + 'px)';
+    }
+    if (waves) {
+      waves.style.transform = 'translateY(' + (y * 0.12) + 'px)';
+    }
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(apply);
+    }
+  }, { passive: true });
 }
 
 /* 赞赏码弹窗 */
@@ -320,11 +529,17 @@ function injectAnalytics() {
 CONFIG_READY.then(function () {
   initAccentSwitch();
   initModeToggle();
+  initSceneToggle();
+  initMotes();
+  initRipple();
+  initParallax();
   if (!CONFIG.site) {
     return;
   }
   renderPage();
+  applySceneProfile();
   initCountUp();
   renderQuotes();
+  initReveal();
   injectAnalytics();
 });

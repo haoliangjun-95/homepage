@@ -1,20 +1,28 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-mode="dark">
+<html lang="zh-CN" data-mode="light" data-scene="wangbo">
 
 <head>
 
 	<meta charset="utf-8">
 	<title id="page-title">皓亮君的主页</title>
 	<link rel="icon" id="page-favicon" href="./static/img/favicon.ico">
-	<meta id="page-description" name="description" content="全栈程序员 · 耐力运动爱好者——写代码，也跑山海">
+	<meta id="page-description" name="description" content="一纸水墨——写代码，也跑山海">
 	<meta id="page-keywords" name="keywords" content="HaoLiangJun,皓亮君,皓亮君主页,全栈开发,马拉松,户外徒步,摄影">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="theme-color" id="theme-color-meta" content="#0a0e14">
+	<meta name="theme-color" id="theme-color-meta" content="#f4efe4">
 	<link rel="canonical" href="https://www.haoliangjun.com/">
 
+	<meta property="og:site_name" content="皓亮君的主页">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="皓亮君的主页">
+	<meta property="og:description" content="一纸水墨——写代码，也跑山海">
+	<meta property="og:url" content="https://www.haoliangjun.com/">
+	<meta property="og:image" content="https://www.haoliangjun.com/static/img/logo.jpg">
+	<meta name="twitter:card" content="summary">
+
 	<script>
-		/* 首帧前确定明暗模式，防止闪烁
-		   偏好三态：auto（默认，按本地时间 6-18 点浅色、其余深色）/ light / dark */
+		/* 首帧前确定明暗模式与印色，防止闪烁
+		   模式三态：auto（默认，按本地时间 6-18 点宣纸、其余夜墨）/ light / dark */
 		(function () {
 			try {
 				var pref = localStorage.getItem('mode');
@@ -29,110 +37,228 @@
 				var root = document.documentElement;
 				root.dataset.modePref = pref;
 				root.dataset.mode = effective;
-				/* 主题色同样首帧前恢复，防止闪烁 */
 				var a = localStorage.getItem('accent');
-				if (a === 'mint' || a === 'cyan' || a === 'violet' || a === 'orange' || a === 'rose') {
+				if (a === 'zhusha' || a === 'daiqing' || a === 'zhuqing' || a === 'tenghuang' || a === 'zitan') {
 					root.dataset.accent = a;
+				}
+				var sc = localStorage.getItem('scene');
+				var SCENES = ['wangwei', 'wangbo', 'libai', 'meng', 'tao', 'du', 'su', 'xin'];
+				if (SCENES.indexOf(sc) !== -1) {
+					root.dataset.scene = sc;
+				} else {
+					root.dataset.scene = 'wangbo';
 				}
 			} catch (e) { /* 忽略 */ }
 		})();
 	</script>
-
-	<meta property="og:site_name" content="皓亮君的主页">
-	<meta property="og:type" content="website">
-	<meta property="og:title" content="皓亮君的主页">
-	<meta property="og:description" content="全栈程序员 · 耐力运动爱好者——写代码，也跑山海">
-	<meta property="og:url" content="https://www.haoliangjun.com/">
-	<meta property="og:image" content="https://www.haoliangjun.com/static/img/logo.jpg">
-	<meta name="twitter:card" content="summary">
 
 	<link rel="stylesheet" href="./static/css/style.css">
 
 </head>
 
 <body>
-	<svg class="bg-route" viewBox="0 0 640 320" aria-hidden="true" focusable="false">
-		<path class="route-path" d="M40 280 C100 250, 120 190, 180 175 C240 160, 260 210, 320 185 C380 160, 390 95, 450 80 C505 66, 530 110, 590 95"/>
-		<circle cx="40" cy="280" r="4"/>
-		<circle class="route-end" cx="590" cy="95" r="4"/>
+	<!-- 加载卷轴：古画卷轴缓缓铺开 -->
+	<div class="scroll-veil" aria-hidden="true"></div>
+	<div class="scroll-rod" aria-hidden="true"></div>
+
+	<!-- 意境层：王维（明月/竹影/飞鸟）· 王勃（霞空/孤鹜/芦苇） -->
+	<div class="scene-sky" aria-hidden="true"></div>
+	<div class="ink-moon wv-scene lb-scene" aria-hidden="true"></div>
+	<div class="ink-clouds" aria-hidden="true">
+		<span class="cloud c1"></span>
+		<span class="cloud c2"></span>
+		<span class="cloud c3"></span>
+	</div>
+	<svg class="ink-bamboo wv-scene" viewBox="0 0 120 300" aria-hidden="true" focusable="false">
+		<g class="bamboo-stalks" stroke-width="4.5" fill="none" stroke-linecap="round">
+			<path d="M42 300 Q40 240 41 196 M41 190 Q42 150 40 110 M40 104 Q39 70 41 34"/>
+			<path d="M62 300 Q64 250 62 200 M62 194 Q60 150 63 100 M63 94 Q64 60 62 20" stroke-width="3.5"/>
+			<path d="M82 300 Q80 260 82 210 M82 204 Q83 170 81 130" stroke-width="3"/>
+		</g>
+		<g class="bamboo-branches" stroke-width="2" fill="none" stroke-linecap="round">
+			<path d="M41 150 Q58 138 72 132"/>
+			<path d="M40 70 Q26 60 14 58"/>
+			<path d="M62 150 Q78 142 92 140"/>
+			<path d="M62 60 Q48 50 36 46"/>
+		</g>
+		<g class="bamboo-leaves">
+			<path d="M72 132 q10 -6 22 -6 q-10 8 -22 6 z"/>
+			<path d="M72 132 q12 2 22 8 q-12 0 -22 -8 z"/>
+			<path d="M72 132 q6 -12 16 -18 q-4 12 -16 18 z"/>
+			<path d="M14 58 q-10 -6 -20 -4 q8 8 20 4 z"/>
+			<path d="M14 58 q-8 6 -16 14 q10 -4 16 -14 z"/>
+			<path d="M92 140 q10 -8 22 -8 q-10 10 -22 8 z"/>
+			<path d="M92 140 q12 0 22 6 q-12 2 -22 -6 z"/>
+			<path d="M36 46 q-8 -8 -18 -10 q6 10 18 10 z"/>
+			<path d="M36 46 q-10 4 -18 12 q10 -2 18 -12 z"/>
+			<path d="M41 30 q6 -10 14 -16 q-2 10 -14 16 z"/>
+			<path d="M62 18 q-6 -8 -14 -12 q4 10 14 12 z"/>
+			<path d="M62 18 q8 -6 16 -14 q-2 10 -16 14 z"/>
+		</g>
 	</svg>
+	<div class="ink-birds wv-scene" aria-hidden="true">
+		<svg class="bird b1" viewBox="0 0 24 10"><path d="M0 7 Q5 0 11 5 Q17 0 24 7" fill="none" stroke-width="1.6" stroke-linecap="round"/></svg>
+		<svg class="bird b2" viewBox="0 0 24 10"><path d="M0 7 Q5 0 11 5 Q17 0 24 7" fill="none" stroke-width="1.6" stroke-linecap="round"/></svg>
+	</div>
+	<!-- 孤鹜（王勃场景） -->
+	<svg class="lone-duck wb-scene" viewBox="0 0 64 28" aria-hidden="true" focusable="false">
+		<path class="duck-shape" d="M2 14 C10 4 20 2 29 9 C32 11 31 13 34 13 C36 13 35 11 38 9 C46 2 56 4 62 14 C53 11 44 13 36 17 L34 19 L32 17 C22 13 11 11 2 14 Z"/>
+	</svg>
+	<!-- 芦苇（王勃场景） -->
+	<svg class="ink-reeds wb-scene" viewBox="0 0 140 180" aria-hidden="true" focusable="false">
+		<g class="reed-stalks" fill="none" stroke-linecap="round">
+			<path d="M22 180 Q28 118 24 66" stroke-width="2"/>
+			<path d="M52 180 Q47 108 56 52" stroke-width="1.8"/>
+			<path d="M84 180 Q91 128 84 80" stroke-width="1.6"/>
+			<path d="M112 180 Q107 138 116 96" stroke-width="1.4"/>
+		</g>
+		<g class="reed-heads">
+			<path d="M24 66 q-3 -12 -10 -18 q10 3 12 14 q2 -10 9 -15 q-4 9 -8 20 z"/>
+			<path d="M56 52 q-2 -12 -9 -19 q11 4 12 15 q3 -9 10 -13 q-5 8 -9 18 z"/>
+			<path d="M84 80 q-4 -10 -11 -15 q11 3 13 13 q2 -8 9 -12 q-5 8 -8 15 z"/>
+			<path d="M116 96 q-3 -9 -9 -14 q10 3 11 12 q3 -7 9 -10 q-5 7 -8 13 z"/>
+		</g>
+	</svg>
+
+	<!-- 孤帆（江月场景） -->
+	<svg class="lone-sail lb-scene" viewBox="0 0 120 84" aria-hidden="true" focusable="false">
+		<path class="sail-hull" d="M14 60 Q60 80 106 60 L94 60 Q60 70 26 60 Z"/>
+		<path class="sail-mast" d="M60 60 L60 12"/>
+		<path class="sail-main" d="M62 14 Q92 34 62 56 Z"/>
+		<path class="sail-front" d="M56 22 Q36 38 56 52 Z"/>
+	</svg>
+	<!-- 仙鹤（江月场景） -->
+	<svg class="crane lb-scene" viewBox="0 0 96 44" aria-hidden="true" focusable="false">
+		<path class="crane-wing-up" d="M34 22 Q46 2 70 6 Q54 12 48 22 Z"/>
+		<path class="crane-wing-down" d="M34 22 Q40 38 62 38 Q48 30 48 22 Z"/>
+		<path class="crane-body" d="M48 22 Q38 20 26 14 L10 8 L24 16 Q36 22 48 24 Z"/>
+		<path class="crane-tail" d="M48 23 Q58 26 66 32 Q56 26 48 24 Z"/>
+		<path class="crane-legs" d="M46 24 L64 30 M50 24 L66 27"/>
+	</svg>
+
+	<!-- 流动墨雾（常驻动效层） -->
+	<div class="ink-flow" aria-hidden="true">
+		<span class="mist m1"></span>
+		<span class="mist m2"></span>
+		<span class="mist m3"></span>
+		<span class="mist accent m4"></span>
+		<span class="mist accent m5"></span>
+	</div>
+
+	<!-- 远山剪影 -->
+	<svg class="ink-mountains" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+		<path class="mtn mtn-back" d="M0,175 Q120,85 260,150 T520,130 T760,160 T1000,120 T1200,150 V240 H0 Z"/>
+		<path class="mtn mtn-mid" d="M0,200 Q160,115 340,175 T640,165 T940,175 T1200,145 V240 H0 Z"/>
+		<path class="mtn mtn-front" d="M0,220 Q220,155 440,195 T840,190 T1200,205 V240 H0 Z"/>
+	</svg>
+
+	<!-- 水面倒影（随波纹晃动） -->
+	<div class="water-reflect" aria-hidden="true"></div>
+
+	<!-- Canvas 意境特效层（五位诗人） -->
+	<canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+	<!-- 墨息粒子（上升的墨点） -->
+
+	<!-- 墨浪（底部流动墨河） -->
+	<div class="ink-waves" aria-hidden="true">
+		<div class="wv wv-back">
+			<svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60 C100 30 200 30 300 60 C400 90 500 90 600 60 C700 30 800 30 900 60 C1000 90 1100 90 1200 60 C1300 30 1400 30 1500 60 C1600 90 1700 90 1800 60 C1900 30 2000 30 2100 60 C2200 90 2300 90 2400 60 L2400 120 L0 120 Z"/></svg>
+			<svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60 C100 30 200 30 300 60 C400 90 500 90 600 60 C700 30 800 30 900 60 C1000 90 1100 90 1200 60 C1300 30 1400 30 1500 60 C1600 90 1700 90 1800 60 C1900 30 2000 30 2100 60 C2200 90 2300 90 2400 60 L2400 120 L0 120 Z"/></svg>
+		</div>
+		<div class="wv wv-front">
+			<svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 55 C120 20 240 20 360 55 C480 90 600 90 720 55 C840 20 960 20 1080 55 C1200 90 1320 90 1440 55 C1560 20 1680 20 1800 55 C1920 90 2040 90 2160 55 C2280 20 2400 20 2400 55 L2400 120 L0 120 Z"/></svg>
+			<svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 55 C120 20 240 20 360 55 C480 90 600 90 720 55 C840 20 960 20 1080 55 C1200 90 1320 90 1440 55 C1560 20 1680 20 1800 55 C1920 90 2040 90 2160 55 C2280 20 2400 20 2400 55 L2400 120 L0 120 Z"/></svg>
+		</div>
+	</div>
+
+	<!-- 墨息粒子（上升的墨点） -->
+	<div class="ink-motes" id="ink-motes" aria-hidden="true"></div>
+
+	<!-- 右上工具条：意境切换 + 印色切换 + 明暗切换 -->
+	<div class="toolbar">
+		<button class="scene-toggle" id="scene-toggle" aria-label="切换意境" title="切换意境"></button>
+		<div class="accent-switch" id="accent-switch" role="group" aria-label="印色切换"></div>
+		<button class="mode-toggle" id="mode-toggle" aria-label="切换宣纸夜墨" title="切换宣纸夜墨"></button>
+	</div>
+
 	<div class="page">
 
-		<header class="terminal-card hero">
-			<div class="terminal-bar">
-				<span class="dot dot-red" aria-hidden="true"></span>
-				<span class="dot dot-yellow" aria-hidden="true"></span>
-				<span class="dot dot-green" aria-hidden="true"></span>
-				<span class="terminal-title mono">haoliangjun@trail:~</span>
-				<div class="accent-switch" id="accent-switch" role="group" aria-label="主题色切换"></div>
-				<button class="mode-toggle" id="mode-toggle" aria-label="切换明暗模式" title="切换明暗模式"></button>
-			</div>
-			<div class="terminal-body">
-				<div class="hero-top">
-					<img class="hero-avatar" id="profile-avatar-img" src="./static/img/logo.jpg" alt="皓亮君的头像" width="96" height="96">
-					<div class="hero-id">
+		<!-- 卷首：头像 · 简介 · 标签栏 -->
+		<header class="scroll-hero">
+			<div class="hero-head">
+				<img class="hero-avatar" id="profile-avatar-img" src="./static/img/logo.jpg" alt="皓亮君的头像" width="112" height="112">
+				<div class="hero-intro">
+					<div class="hero-name-row">
 						<h1 class="hero-name" id="welcome-name">皓亮君</h1>
-						<p class="hero-sub mono" id="profile-subrole">Full-Stack Developer · Endurance Athlete</p>
+						<div class="seal" id="hero-seal" aria-hidden="true">皓亮君</div>
 					</div>
+					<p class="hero-sub" id="profile-subrole">全栈为业 · 山水为好</p>
+					<p class="hero-role" id="profile-role"></p>
 				</div>
-				<p class="hero-cmd mono"><span class="prompt">$</span> whoami<span class="cursor" aria-hidden="true"></span></p>
-				<p class="hero-role" id="profile-role"></p>
-				<p class="hero-motto" id="profile-motto"></p>
-				<div class="hero-tags" id="profile-tags"></div>
-				<div class="social-links" id="social-links"></div>
 			</div>
+			<p class="hero-motto" id="profile-motto"></p>
+			<div class="hero-tags" id="profile-tags"></div>
+			<div class="social-links" id="social-links"></div>
 		</header>
 
+		<!-- 行迹 -->
 		<section class="section" aria-labelledby="stats-title">
-			<h2 class="section-title mono" id="stats-title"><span class="path-mark">~/</span>training.log</h2>
-			<div class="stats-grid" id="stats-container"></div>
+			<h2 class="section-title" id="stats-title"><span class="title-ico" data-icon="route"></span>行迹</h2>
+			<div class="section-body">
+				<div class="stats-grid" id="stats-container"></div>
+			</div>
 		</section>
 
+		<!-- 光影 -->
 		<section class="section" aria-labelledby="photos-title">
-			<h2 class="section-title" id="photos-title"><span class="section-ico" data-icon="camera"></span>镜头里的世界<a class="section-more mono" id="photos-more" href="https://gallery.haoliangjun.com/">gallery →</a></h2>
-			<div class="photos-grid" id="photos-container"></div>
+			<h2 class="section-title" id="photos-title"><span class="title-ico" data-icon="camera"></span>光影</h2>
+			<div class="section-body">
+				<a class="section-more" id="photos-more" href="https://gallery.haoliangjun.com/">观其影集 →</a>
+				<div class="photos-grid" id="photos-container"></div>
+			</div>
 		</section>
 
+		<!-- 器物 -->
 		<section class="section" aria-labelledby="badges-title">
-			<h2 class="section-title" id="badges-title"><span class="section-ico" data-icon="code"></span>技术栈与装备</h2>
-			<div class="badge-group">
-				<span class="badge-label mono">tech</span>
-				<div class="badge-list" id="tech-badges"></div>
-			</div>
-			<div class="badge-group">
-				<span class="badge-label mono">gear</span>
-				<div class="badge-list" id="gear-badges"></div>
-			</div>
-		</section>
-
-		<section class="section" aria-labelledby="quote-title">
-			<h2 class="section-title mono" id="quote-title"><span class="prompt">$</span>fortune</h2>
-			<div class="quote-card">
-				<div class="quote-list" id="quote-list"></div>
+			<h2 class="section-title" id="badges-title"><span class="title-ico" data-icon="gear"></span>器物</h2>
+			<div class="section-body">
+				<div class="badge-group">
+					<span class="badge-label">技</span>
+					<div class="badge-list" id="tech-badges"></div>
+				</div>
+				<div class="badge-group">
+					<span class="badge-label">器</span>
+					<div class="badge-list" id="gear-badges"></div>
+				</div>
 			</div>
 		</section>
 
+		<!-- 拙作 -->
 		<section class="section" aria-labelledby="projects-title">
-			<h2 class="section-title mono" id="projects-title"><span class="path-mark">~/</span>projects</h2>
-			<div id="categories-container"></div>
+			<h2 class="section-title" id="projects-title"><span class="title-ico" data-icon="project"></span>拙作</h2>
+			<div class="section-body">
+				<div id="categories-container"></div>
+			</div>
 		</section>
 
+		<!-- 记事 -->
 		<section class="section" aria-labelledby="timeline-title">
-			<h2 class="section-title mono" id="timeline-title">$ git log <span class="path-mark">--build</span></h2>
-			<ul class="gitlog" id="line"></ul>
+			<h2 class="section-title" id="timeline-title"><span class="title-ico" data-icon="mountain"></span>记事</h2>
+			<div class="section-body">
+				<ul class="chronicle" id="line"></ul>
+			</div>
 		</section>
 
-		<div class="terminal-card snake-card" aria-hidden="true">
-			<div class="terminal-bar">
-				<span class="dot dot-red"></span>
-				<span class="dot dot-yellow"></span>
-				<span class="dot dot-green"></span>
-				<span class="terminal-title mono">snk --github-contribution-grid</span>
+		<!-- 箴言 -->
+		<section class="section" aria-labelledby="quote-title">
+			<h2 class="section-title" id="quote-title"><span class="title-ico" data-icon="book"></span>箴言</h2>
+			<div class="section-body">
+				<div class="quote-card">
+					<div class="quote-list" id="quote-list"></div>
+				</div>
 			</div>
-			<div class="snake-body">
-				<img id="tanChiShe" src="./static/svg/snake-Dark.svg" alt="">
-			</div>
-		</div>
+		</section>
 
 	</div>
 
@@ -145,6 +271,7 @@
 	</div>
 
 	<script defer src="./static/js/config-loader.js"></script>
+	<script defer src="./static/js/canvas-fx.js"></script>
 	<script defer src="./static/js/script.js"></script>
 
 </body>

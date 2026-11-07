@@ -19,7 +19,8 @@ var SOCIAL_ICONS = {
   mountain: strokeIcon('<path d="m3 20 6.5-11 3 5.2L15 10l6 10H3z"/>'),
   camera: strokeIcon('<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>'),
   code: strokeIcon('<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>'),
-  gear: strokeIcon('<path d="M6 9V7a6 6 0 0 1 12 0v2"/><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M9 13h6"/>')
+  gear: strokeIcon('<path d="M6 9V7a6 6 0 0 1 12 0v2"/><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M9 13h6"/>'),
+  book: strokeIcon('<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>')
 };
 
 var CONFIG_READY = fetch('./config.json')
