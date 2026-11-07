@@ -47,14 +47,28 @@ var InkFX = (function () {
     },
     xin: {
       lantern: { count: 20, color: [230, 180, 110], colorDark: [236, 188, 116] },
-      fog: { count: 3, color: [96, 102, 116], colorDark: [118, 110, 106] },
+      fog: { count: 3, color: [96, 102, 116], colorDark: [120, 112, 108] },
       flier: { kind: 'goose', every: [24000, 48000] },
       mouse: 'repel'
+    },
+    yi: {
+      petal: { count: 13, color: [226, 172, 182], colorDark: [216, 156, 170] },
+      rain: { count: 26, color: [158, 164, 178], colorDark: [170, 178, 192] },
+      glint: { count: 14, color: [222, 200, 208], colorDark: [224, 202, 210], zone: 'water' },
+      flier: { kind: 'egret', every: [20000, 42000] },
+      mouse: 'ripple'
     }
   };
 
   function isDark() {
     return document.documentElement.dataset.mode === 'dark';
+  }
+
+  /* 特效质量：小屏或低内存设备粒子减半，保帧率 */
+  function fxScale() {
+    var small = window.innerWidth < 720;
+    var lowMem = navigator.deviceMemory && navigator.deviceMemory <= 4;
+    return (small || lowMem) ? 0.5 : 1;
   }
 
   function pal(conf) {
@@ -128,7 +142,17 @@ var InkFX = (function () {
     };
   }
 
-  var MAKERS = { fog: makeFog, glint: makeGlint, firefly: makeFirefly, petal: makePetal, cloud: makeCloud, lantern: makeLantern };
+  function makeRain(c) {
+    var col = pal(c);
+    return {
+      type: 'rain', col: col,
+      x: rnd(0, 1.1) * W, y: rnd(-0.2, 1) * H,
+      len: rnd(10, 22), vy: rnd(60, 110), vx: rnd(-16, -7),
+      alpha: rnd(0.1, 0.22)
+    };
+  }
+
+  var MAKERS = { fog: makeFog, glint: makeGlint, firefly: makeFirefly, petal: makePetal, cloud: makeCloud, lantern: makeLantern, rain: makeRain };
 
   function buildParticles() {
     particles = [];
@@ -138,10 +162,12 @@ var InkFX = (function () {
     if (!conf) {
       return;
     }
+    var scale = fxScale();
     Object.keys(conf).forEach(function (k) {
       var c = conf[k];
       if (MAKERS[k]) {
-        for (var i = 0; i < c.count; i++) {
+        var count = Math.max(3, Math.round(c.count * scale));
+        for (var i = 0; i < count; i++) {
           particles.push(MAKERS[k](c));
         }
       }
@@ -157,11 +183,12 @@ var InkFX = (function () {
     else if (kind === 'butterfly') { y0 = rnd(0.4, 0.6); amp = rnd(0.06, 0.12); dur = rnd(20000, 30000); }
     else if (kind === 'bird') { y0 = rnd(0.18, 0.32); amp = rnd(0.03, 0.07); dur = rnd(14000, 22000); }
     else if (kind === 'boat') { y0 = rnd(0.8, 0.86); amp = rnd(0.004, 0.01); dur = rnd(40000, 64000); }
+    else if (kind === 'egret') { y0 = rnd(0.4, 0.54); amp = rnd(0.05, 0.1); dur = rnd(16000, 26000); }
     else { y0 = rnd(0.14, 0.3); amp = rnd(0.03, 0.08); dur = rnd(18000, 28000); } /* goose */
     fliers.push({
       kind: kind, t0: performance.now(), dur: dur,
       y0: y0 * H, amp: amp * H, phase: rnd(0, Math.PI * 2),
-      size: kind === 'goose' ? rnd(16, 22) : (kind === 'boat' ? rnd(34, 46) : rnd(10, 16))
+      size: kind === 'goose' ? rnd(16, 22) : (kind === 'boat' ? rnd(34, 46) : (kind === 'egret' ? rnd(14, 20) : rnd(10, 16)))
     });
   }
 
@@ -174,7 +201,12 @@ var InkFX = (function () {
     var y = f.y0 + Math.sin(p * Math.PI * 2 + f.phase) * f.amp;
     var alpha = p < 0.08 ? p / 0.08 : (p > 0.92 ? (1 - p) / 0.08 : 1);
     alpha = Math.max(0, Math.min(1, alpha)) * 0.55;
-    var mist = isDark() ? [200, 208, 206] : [70, 76, 74];
+    var mist;
+    if (f.kind === 'egret') {
+      mist = isDark() ? [222, 226, 224] : [246, 242, 232];
+    } else {
+      mist = isDark() ? [200, 208, 206] : [70, 76, 74];
+    }
 
     ctx.save();
     ctx.translate(x, y);
@@ -215,10 +247,10 @@ var InkFX = (function () {
       ctx.quadraticCurveTo(wing * 0.7, wing * 0.3, 0, 0);
       ctx.fill();
     } else {
-      /* bird / goose / waterbird：简笔 V 形 */
+      /* bird / goose / egret / waterbird：简笔 V 形 */
       var s = f.size;
-      var flap2 = Math.sin(now / 190 + f.phase) * s * 0.16;
-      ctx.lineWidth = f.kind === 'goose' ? 2 : 1.5;
+      var flap2 = Math.sin(now / (f.kind === 'egret' ? 150 : 190) + f.phase) * s * (f.kind === 'egret' ? 0.2 : 0.16);
+      ctx.lineWidth = (f.kind === 'goose' || f.kind === 'egret') ? 2 : 1.5;
       ctx.beginPath();
       ctx.moveTo(-s, flap2 * 0.4);
       ctx.quadraticCurveTo(-s * 0.4, -s * 0.5 + flap2, 0, 0);
@@ -324,6 +356,19 @@ var InkFX = (function () {
         ctx.fill();
         if (p.x < -p.r * 2) { p.x = W + p.r; }
         if (p.x > W + p.r * 2) { p.x = -p.r; }
+      } else if (p.type === 'rain') {
+        p.x += p.vx * 0.016;
+        p.y += p.vy * 0.016;
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(' + p.col[0] + ',' + p.col[1] + ',' + p.col[2] + ',' + p.alpha + ')';
+        ctx.lineWidth = 1;
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x + p.vx * 0.12, p.y + p.len);
+        ctx.stroke();
+        if (p.y > H + 24 || p.x < -24) {
+          p.y = rnd(-0.15, -0.02) * H;
+          p.x = rnd(0, 1.15) * W;
+        }
       } else if (p.type === 'lantern') {
         var dlx = p.x - mouse.x, dly = p.y - mouse.y;
         var dl2 = dlx * dlx + dly * dly;

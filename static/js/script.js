@@ -189,6 +189,7 @@ function initAccentSwitch() {
       root.dataset.accent = a.id;
       try {
         localStorage.setItem('accent', a.id);
+        localStorage.setItem('accentCustom', '1'); /* 手动选过印色，意境不再自动引导 */
       } catch (e) { /* 忽略 */ }
       wrap.querySelectorAll('.accent-dot').forEach(function (d) {
         d.classList.toggle('active', d.dataset.accent === a.id);
@@ -279,7 +280,8 @@ var QUOTE_KEYS = {
   tao: 'quotesTao',
   du: 'quotesDu',
   su: 'quotesSu',
-  xin: 'quotesXin'
+  xin: 'quotesXin',
+  yi: 'quotesYi'
 };
 
 function renderQuotes() {
@@ -314,7 +316,59 @@ function applySceneProfile() {
   }
 }
 
-/* 意境切换：八位诗人循环 */
+/* 各意境的“本命印色”与卷首签名句 */
+var NATIVE_ACCENT = {
+  wangwei: 'zhuqing',
+  wangbo: 'zhusha',
+  libai: 'daiqing',
+  meng: 'daiqing',
+  tao: 'tenghuang',
+  du: 'zhusha',
+  su: 'daiqing',
+  xin: 'zhusha',
+  yi: 'zitan'
+};
+
+var SCENE_FLASH = {
+  wangwei: '行到水穷处，坐看云起时',
+  wangbo: '落霞与孤鹜齐飞，秋水共长天一色',
+  libai: '长风破浪会有时，直挂云帆济沧海',
+  meng: '野旷天低树，江清月近人',
+  tao: '采菊东篱下，悠然见南山',
+  du: '会当凌绝顶，一览众山小',
+  su: '大江东去，浪淘尽',
+  xin: '众里寻他千百度，灯火阑珊处',
+  yi: '常记溪亭日暮，误入藕花深处'
+};
+
+function accentIsCustom() {
+  try {
+    return localStorage.getItem('accentCustom') === '1';
+  } catch (e) { return false; }
+}
+
+function applyAccent(id) {
+  document.documentElement.dataset.accent = id;
+  try {
+    localStorage.setItem('accent', id);
+  } catch (e) { /* 忽略 */ }
+  document.querySelectorAll('#accent-switch .accent-dot').forEach(function (d) {
+    d.classList.toggle('active', d.dataset.accent === id);
+  });
+}
+
+function showSceneFlash(scene) {
+  var el = document.getElementById('scene-flash');
+  if (!el || !SCENE_FLASH[scene]) {
+    return;
+  }
+  el.innerHTML = '<span>' + SCENE_FLASH[scene] + '</span>';
+  el.classList.remove('show');
+  void el.offsetWidth; /* 重置动画 */
+  el.classList.add('show');
+}
+
+/* 意境直达：八宫格面板，一键切换诗人意境 */
 var SCENE_NAMES = {
   wangwei: '山水',
   wangbo: '落霞',
@@ -323,44 +377,140 @@ var SCENE_NAMES = {
   tao: '东篱',
   du: '望岳',
   su: '大江',
-  xin: '灯火'
+  xin: '灯火',
+  yi: '藕花'
 };
+
+var SCENE_POETS = {
+  wangwei: '王维',
+  wangbo: '王勃',
+  libai: '李白',
+  meng: '孟浩然',
+  tao: '陶渊明',
+  du: '杜甫',
+  su: '苏轼',
+  xin: '辛弃疾',
+  yi: '李清照'
+};
+
+var SCENE_ORDER = ['wangwei', 'wangbo', 'libai', 'meng', 'tao', 'du', 'su', 'xin', 'yi'];
 
 function initSceneToggle() {
   var root = document.documentElement;
   var btn = document.getElementById('scene-toggle');
-  if (!btn) {
+  var panel = document.getElementById('scene-panel');
+  if (!btn || !panel) {
     return;
   }
-  var ORDER = ['wangwei', 'wangbo', 'libai', 'meng', 'tao', 'du', 'su', 'xin'];
 
-  function render() {
+  function renderBtn() {
     var scene = root.dataset.scene || 'wangbo';
     btn.textContent = SCENE_NAMES[scene] || scene;
-    var label = '当前意境：' + btn.textContent + '，点击切换';
-    btn.setAttribute('aria-label', label);
-    btn.title = label;
+    btn.setAttribute('aria-label', '意境：' + btn.textContent + '，点击选择');
+    btn.title = btn.getAttribute('aria-label');
   }
 
-  btn.addEventListener('click', function () {
-    var cur = root.dataset.scene || 'wangbo';
-    var idx = ORDER.indexOf(cur);
-    root.dataset.scene = ORDER[(idx + 1) % ORDER.length];
+  function renderPanel() {
+    var scene = root.dataset.scene || 'wangbo';
+    panel.querySelectorAll('.scene-item').forEach(function (item) {
+      item.classList.toggle('active', item.dataset.scene === scene);
+    });
+  }
+
+  function applyScene(next) {
+    root.dataset.scene = next;
     try {
-      localStorage.setItem('scene', root.dataset.scene);
+      localStorage.setItem('scene', next);
     } catch (e) { /* 忽略 */ }
+    /* 印色引导：用户未手动选过印色时，切换到该意境的本命印色 */
+    if (!accentIsCustom()) {
+      applyAccent(NATIVE_ACCENT[next] || 'zhusha');
+    }
     if (window.CONFIG && CONFIG.site) {
       renderQuotes();
       applySceneProfile();
       observeReveals('.quote-item');
     }
     if (window.InkFX && InkFX.setScene) {
-      InkFX.setScene(root.dataset.scene);
+      InkFX.setScene(next);
     }
-    render();
+    showSceneFlash(next);
+    renderBtn();
+    renderPanel();
+  }
+
+  /* 构建八宫格 */
+  SCENE_ORDER.forEach(function (id) {
+    var item = document.createElement('button');
+    item.className = 'scene-item';
+    item.dataset.scene = id;
+    item.setAttribute('role', 'menuitem');
+    item.innerHTML = SCENE_NAMES[id] + '<span class="poet">' + SCENE_POETS[id] + '</span>';
+    item.addEventListener('click', function () {
+      applyScene(id);
+      closePanel();
+    });
+    panel.appendChild(item);
   });
 
-  render();
+  function openPanel() {
+    panel.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    renderPanel();
+  }
+
+  function closePanel() {
+    panel.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+  }
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (panel.hidden) {
+      openPanel();
+    } else {
+      closePanel();
+    }
+  });
+
+  /* 桌面（有悬停能力）：悬浮显示、离开隐藏；移动端保留点击开合 */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var wrap = btn.parentElement;
+    var hideTimer = null;
+
+    function showNow() {
+      window.clearTimeout(hideTimer);
+      openPanel();
+    }
+
+    function hideSoon() {
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(closePanel, 260);
+    }
+
+    wrap.addEventListener('mouseenter', showNow);
+    wrap.addEventListener('mouseleave', hideSoon);
+    /* 键盘聚焦同样可用 */
+    wrap.addEventListener('focusin', showNow);
+    wrap.addEventListener('focusout', hideSoon);
+
+    btn.setAttribute('aria-label', '意境：' + btn.textContent + '，悬停选择');
+    btn.title = btn.getAttribute('aria-label');
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) && e.target !== btn) {
+      closePanel();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) {
+      closePanel();
+    }
+  });
+
+  renderBtn();
 }
 
 /* 滚动晕入：板块元素进入视口时墨晕显现（可重复用于新渲染的元素） */
@@ -452,10 +602,14 @@ function initRipple() {
 }
 
 /* 滚动视差：墨雾/远山/墨浪随滚动缓移 */
-function initParallax() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    return;
-  }
+  function initParallax() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    /* 小屏设备停用滚动视差，保帧率（水墨层自身动画保留） */
+    if (window.innerWidth < 720) {
+      return;
+    }
   var flow = document.querySelector('.ink-flow');
   var clouds = document.querySelector('.ink-clouds');
   var mountains = document.querySelector('.ink-mountains');
@@ -526,13 +680,19 @@ function injectAnalytics() {
   }
 }
 
+/* 界面交互不依赖配置，DOM 就绪即初始化（面板/按钮即刻可用） */
+initAccentSwitch();
+/* 印色引导：未手动选过印色时，按当前意境落到本命印色 */
+if (!accentIsCustom()) {
+  applyAccent(NATIVE_ACCENT[document.documentElement.dataset.scene || 'wangbo'] || 'zhusha');
+}
+initModeToggle();
+initSceneToggle();
+initMotes();
+initRipple();
+initParallax();
+
 CONFIG_READY.then(function () {
-  initAccentSwitch();
-  initModeToggle();
-  initSceneToggle();
-  initMotes();
-  initRipple();
-  initParallax();
   if (!CONFIG.site) {
     return;
   }

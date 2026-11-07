@@ -17,8 +17,9 @@
 	<meta property="og:title" content="皓亮君的主页">
 	<meta property="og:description" content="一纸水墨——写代码，也跑山海">
 	<meta property="og:url" content="https://www.haoliangjun.com/">
-	<meta property="og:image" content="https://www.haoliangjun.com/static/img/logo.jpg">
-	<meta name="twitter:card" content="summary">
+	<meta property="og:image" content="https://www.haoliangjun.com/static/img/og-cover.jpg">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://www.haoliangjun.com/static/img/og-cover.jpg">
 
 	<script>
 		/* 首帧前确定明暗模式与印色，防止闪烁
@@ -42,7 +43,7 @@
 					root.dataset.accent = a;
 				}
 				var sc = localStorage.getItem('scene');
-				var SCENES = ['wangwei', 'wangbo', 'libai', 'meng', 'tao', 'du', 'su', 'xin'];
+				var SCENES = ['wangwei', 'wangbo', 'libai', 'meng', 'tao', 'du', 'su', 'xin', 'yi'];
 				if (SCENES.indexOf(sc) !== -1) {
 					root.dataset.scene = sc;
 				} else {
@@ -175,9 +176,93 @@
 	<!-- 墨息粒子（上升的墨点） -->
 	<div class="ink-motes" id="ink-motes" aria-hidden="true"></div>
 
-	<!-- 右上工具条：意境切换 + 印色切换 + 明暗切换 -->
+	<!-- 意境签名景物（各诗人点睛元素） -->
+	<svg class="scn scn-wangwei scn-spring" viewBox="0 0 220 320" aria-hidden="true" focusable="false">
+		<g fill="none" stroke-linecap="round">
+			<path class="spring-line" opacity="0.4" stroke-width="10" d="M30 0 C60 60 20 120 55 180 C85 235 45 285 75 320"/>
+			<path class="spring-line" opacity="0.26" stroke-width="6" d="M70 0 C95 55 60 115 92 175 C120 230 85 280 110 320"/>
+			<path class="spring-shine" stroke-width="2" d="M50 20 C75 70 40 130 70 185"/>
+			<path class="spring-shine" stroke-width="1.6" d="M88 40 C110 95 80 150 105 205"/>
+		</g>
+	</svg>
+	<svg class="scn scn-meng scn-shore" viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+		<g class="shore-trees" fill="none" stroke-linecap="round">
+			<path stroke-width="5" d="M36 150 L38 100"/>
+			<ellipse class="tree-canopy" cx="38" cy="88" rx="30" ry="16"/>
+			<path stroke-width="4" d="M96 150 L98 112"/>
+			<ellipse class="tree-canopy" cx="100" cy="101" rx="24" ry="13"/>
+			<path stroke-width="3.4" d="M146 150 L147 120"/>
+			<ellipse class="tree-canopy" cx="148" cy="112" rx="19" ry="10.5"/>
+		</g>
+		<g class="shore-boat" fill="none" stroke-linecap="round">
+			<path class="boat-hull" d="M212 126 Q240 136 270 126 L258 126 Q240 132 224 126 Z"/>
+			<path stroke-width="2" d="M242 126 L242 102"/>
+			<path class="boat-sail" d="M244 104 Q260 113 246 122 Z"/>
+			<path stroke-width="1.4" d="M196 132 Q206 129 216 131"/>
+		</g>
+	</svg>
+	<div class="scn scn-libai scn-moonpath" aria-hidden="true"></div>
+	<svg class="scn scn-tao scn-fence" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+		<g class="fence-wood" fill="none" stroke-linecap="round">
+			<path stroke-width="7" d="M20 150 L24 60"/>
+			<path stroke-width="7" d="M70 150 L72 58"/>
+			<path stroke-width="7" d="M120 150 L121 60"/>
+			<path stroke-width="7" d="M170 150 L170 62"/>
+			<path stroke-width="5" d="M8 84 L196 78"/>
+			<path stroke-width="5" d="M8 116 L200 112"/>
+		</g>
+		<g class="fence-mum">
+			<circle cx="46" cy="66" r="7"/>
+			<circle cx="53" cy="59" r="5"/>
+			<circle cx="97" cy="64" r="6"/>
+			<circle cx="145" cy="66" r="7"/>
+			<circle cx="151" cy="59" r="4.5"/>
+			<circle cx="186" cy="70" r="5"/>
+		</g>
+	</svg>
+	<div class="scn scn-du scn-peak" aria-hidden="true"></div>
+	<svg class="scn scn-su scn-cliff" viewBox="0 0 160 300" aria-hidden="true" focusable="false">
+		<path class="cliff-body" d="M160 0 L118 10 L126 40 L104 78 L120 120 L98 168 L112 214 L92 262 L108 300 L160 300 Z"/>
+		<path class="cliff-edge" fill="none" stroke-width="2" d="M118 10 L126 40 L104 78 L120 120 L98 168 L112 214 L92 262 L108 300"/>
+		<path class="cliff-strata" fill="none" stroke-width="1.4" d="M112 60 L150 66 M100 150 L142 156 M108 240 L146 244"/>
+	</svg>
+	<svg class="scn scn-xin scn-wall" viewBox="0 0 420 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+		<path class="wall-body" d="M0 120 L0 74 L34 74 L40 58 L84 58 L90 74 L150 74 L150 50 L196 50 L204 38 L262 38 L268 50 L318 50 L318 74 L376 74 L382 64 L420 64 L420 120 Z"/>
+		<g class="wall-lights">
+			<circle cx="172" cy="60" r="2.6"/>
+			<circle cx="230" cy="46" r="2.2"/>
+			<circle cx="288" cy="58" r="2.6"/>
+			<circle cx="120" cy="66" r="2"/>
+		</g>
+	</svg>
+	<svg class="scn scn-yi scn-lotus" viewBox="0 0 300 150" aria-hidden="true" focusable="false">
+		<g class="lotus-leaves">
+			<ellipse cx="70" cy="118" rx="52" ry="16"/>
+			<ellipse cx="160" cy="130" rx="64" ry="18"/>
+			<ellipse cx="248" cy="122" rx="44" ry="13"/>
+		</g>
+		<g class="lotus-stem" fill="none">
+			<path stroke-width="2.4" d="M124 118 Q122 106 124 96"/>
+		</g>
+		<g class="lotus-bloom">
+			<path d="M118 96 Q112 74 122 58 Q127 76 124 94 Z"/>
+			<path d="M122 94 Q132 72 143 63 Q139 82 128 96 Z"/>
+			<path d="M120 96 Q120 70 127 50 Q133 72 128 96 Z"/>
+		</g>
+		<g class="lotus-boat">
+			<path d="M204 140 Q222 147 242 140 L233 140 Q222 144 213 140 Z"/>
+		</g>
+	</svg>
+
+	<!-- 章回过场：切换意境时浮现签名句 -->
+	<div class="scene-flash" id="scene-flash" aria-hidden="true"></div>
+
+	<!-- 右上工具条：意境直达 + 印色切换 + 明暗切换 -->
 	<div class="toolbar">
-		<button class="scene-toggle" id="scene-toggle" aria-label="切换意境" title="切换意境"></button>
+		<div class="scene-wrap">
+			<button class="scene-toggle" id="scene-toggle" aria-haspopup="menu" aria-expanded="false"></button>
+			<div class="scene-panel" id="scene-panel" role="menu" aria-label="选择意境" hidden></div>
+		</div>
 		<div class="accent-switch" id="accent-switch" role="group" aria-label="印色切换"></div>
 		<button class="mode-toggle" id="mode-toggle" aria-label="切换宣纸夜墨" title="切换宣纸夜墨"></button>
 	</div>

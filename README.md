@@ -1,30 +1,28 @@
-# 皓亮君的个人主页 · 极客跑者版
+# 皓亮君的个人主页 · 文艺水墨风
 
-基于纯 HTML、CSS 和 JavaScript 的配置驱动个人主页，深色终端 × 运动数据混合风格。
-（基于开源项目 [Zyyo](https://zyyo.net) 二次开发后重设计）
+基于纯 HTML、CSS、JavaScript 与 Canvas 的配置驱动个人主页——一纸水墨，八位诗人。
 
 ## 设计
 
-- **深色单主题**：墨蓝黑基底 + 终端绿/青渐变强调色 + 琥珀色摄影点缀
-- **终端元素贯穿**：窗口铬（● ● ●）、`$` 提示符、`~/` 路径、光标闪烁
-- **系统字体栈**：中文 PingFang/雅黑，数据与代码 ui-monospace，零字体下载
-- **CSS 点阵网格背景**，无背景图片
+- **新中式极简**：宣纸米白基底、楷体行楷书法（霞鹜文楷子集跨设备一致）、竖排鎏金标题、简约浅描边卡片、充足留白
+- **宣纸/夜墨双模式**：按时间自动（6:00-18:00 宣纸），右上工具条三态切换
+- **五套印色**：朱砂（默认）/黛青/竹青/藤黄/紫檀
+- **九位诗人意境**（右上角直达面板九宫格一键切换）：王维·山水 / 王勃·落霞（默认）/ 李白·江月 / 孟浩然·烟渚 / 陶渊明·东篱 / 杜甫·望岳 / 苏轼·大江 / 辛弃疾·灯火 / 李清照·藕花——副题、诗句、天空、山水雾色随意境联动
+
+## 特效
+
+- **CSS/SVG 层**：卷轴开场、逐字墨显、盖印呼吸、四层滚动视差、水面倒影扭曲、孤鹜孤帆仙鹤飞鸟、远山漂移、墨浪川流
+- **Canvas 层**（诗人专属）：江雾/雨丝/月光碎纹/萤火/菊瓣/云海/波光/灯火摇曳 + 鼠标互动（水纹晕开/菊瓣散开/云海跟随/灯火散开）
+- 小屏与低内存设备自动粒子减半、停用视差；`prefers-reduced-motion` 全量降级
 
 ## 板块
 
-1. **Hero 终端卡**：头像、渐变名、`Full-Stack Developer · Endurance Athlete`、标签、社交链接
-2. **运动数据看板** `~/training.log`：全马 PB、完赛场次、年度跑量、徒步线路（滚动进入视口数字 count-up）
-3. **摄影作品墙**：照片卡片链接 gallery 子站（无图时渐变占位卡）
-4. **技术栈/装备徽章墙**：纯 CSS 徽章（tech 绿色 / gear 琥珀）
-5. **项目分区** `~/projects`：个人网站、Github 项目、开源推荐
-6. **时间线** `$ git log --build`：commit graph 风格
-7. **贪吃蛇**：GitHub 贡献图动画，终端卡片承载
+卷首（头像·行楷名字·朱砂印·简介·标签）→ 行迹（运动数据 count-up）→ 光影（摄影墙）→ 器物（技/器徽章）→ 拙作（项目）→ 记事（时间线）→ 箴言（随意境切换的诗人句子）
 
 ## 使用方法
 
-1. 编辑 `config.json`：资料、`stats[]`（运动数据）、`photos[]`、`badges`、`timeline`、`categories` 等
-2. `photos.items[].image` 填图片路径即可替换占位卡
-3. 部署到任意静态托管服务（Nginx 配置见下）
+1. 编辑 `config.json`：资料、`stats[]`（运动数据）、`photos[]`、`badges`、`quotes*`（八组诗句）、`sceneProfiles`（各意境副题）
+2. 部署到任意静态托管服务（Nginx 配置见下）
 
 ## Nginx 部署
 
@@ -46,7 +44,7 @@ server {
     gzip_types text/css application/javascript image/svg+xml application/json;
     gzip_min_length 1k;
 
-    location ~* \.(jpg|jpeg|png|gif|webp|ico|svg|css|js)$ {
+    location ~* \.(jpg|jpeg|png|gif|webp|ico|svg|css|js|woff2)$ {
         expires 30d;
         add_header Cache-Control "public, immutable";
     }
@@ -56,16 +54,18 @@ server {
 ## 项目结构
 
 ```
-├── index.html            # 主页面（终端风骨架）
-├── config.json           # 站点全部内容配置
-├── 404.html              # 深色终端风 404 页
+├── index.html            # 主页面（水墨骨架 + 八意境）
+├── config.json           # 站点全部内容配置（诗句/数据/档案）
+├── 404.html              # 水墨风 404 页
 ├── robots.txt / sitemap.xml
 ├── static/
-│   ├── css/style.css     # 设计系统（深色单主题）
+│   ├── css/style.css     # 水墨设计系统（宣纸/夜墨 × 八意境）
 │   ├── js/
-│   │   ├── config-loader.js  # 异步配置加载 + SVG 图标库
-│   │   └── script.js         # 渲染 + count-up + 弹窗 + 统计
-│   ├── img/              # 头像、项目缩略图、赞赏码
-│   └── svg/snake-Dark.svg    # 贪吃蛇贡献图动画
+│   │   ├── config-loader.js  # 异步配置 + SVG 图标库
+│   │   ├── canvas-fx.js      # 五诗人 Canvas 粒子引擎
+│   │   └── script.js         # 渲染/意境面板/主题切换/动效
+│   ├── img/              # 头像、缩略图、og 分享卡
+│   ├── fonts/LXGWWenKai-brush.woff2  # 霞鹜文楷子集（26KB）
+│   └── svg/snake-Dark.svg
 └── README.md
 ```

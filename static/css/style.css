@@ -2,6 +2,14 @@
    皓亮君的主页 · 文艺水墨风（宣纸 / 夜墨双模式）
    ============================================================ */
 
+/* 霞鹜文楷（页面用字子集，跨设备书法一致；macOS 行楷优先） */
+@font-face {
+  font-family: "LXGW WenKai";
+  src: url(../fonts/LXGWWenKai-brush.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   /* 宣纸米白（默认浅色） */
   --paper: #f6f1e7;
@@ -9,7 +17,7 @@
   --card: #fbf8ef;
   --card-border: #e7dcc6;
   --text: #3a332a;
-  --text-dim: #8a7f6a;
+  --text-dim: #6f6552;
   --shadow: 0 2px 12px rgba(120, 95, 60, 0.05);
   --seal-text: #f7f2e6;
   --mtn-1: rgba(47, 42, 32, 0.04);
@@ -29,7 +37,7 @@
   --cyan: #3d5a6c;
   --serif: "Songti SC", "STSong", "STZhongsong", "SimSun", "Noto Serif SC", serif;
   --kai: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
-  --brush: "Xingkai SC", "Kaiti SC Black", "Baoli SC", "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  --brush: "Xingkai SC", "Kaiti SC Black", "LXGW WenKai", "Baoli SC", "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
   /* 卡片悬浮光晕（随印色；江月场景覆盖为月光银辉） */
   --card-glow: var(--accent-alpha);
   --card-glow-ring: var(--accent-soft);
@@ -470,18 +478,25 @@ html[data-mode="dark"] {
   right: -6%;
   height: 46%;
   background: repeating-linear-gradient(180deg,
-    rgba(var(--paper), 0.22) 0 1px,
+    rgba(255, 255, 255, 0.22) 0 1px,
     transparent 1px 7px);
   -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent);
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent);
   animation: reflectShimmer 5s ease-in-out infinite alternate;
 }
 
+html[data-mode="dark"] .water-reflect::before,
+html[data-mode="dark"] .water-reflect::after {
+  background: repeating-linear-gradient(180deg,
+    rgba(236, 228, 204, 0.14) 0 1px,
+    transparent 1px 7px);
+}
+
 .water-reflect::after {
   top: 42%;
   height: 58%;
   background: repeating-linear-gradient(180deg,
-    rgba(var(--paper), 0.15) 0 1px,
+    rgba(255, 255, 255, 0.15) 0 1px,
     transparent 1px 10px);
   animation-duration: 7.5s;
   animation-direction: alternate-reverse;
@@ -1094,7 +1109,7 @@ html[data-mode="dark"] .crane-body {
 .wv-scene,
 .wb-scene,
 .lb-scene {
-  transition: opacity 0.9s ease, visibility 0.9s ease;
+  transition: opacity 0.9s ease;
 }
 
 /* 默认全部隐藏，各场景显式点亮自己的元素 */
@@ -1367,6 +1382,347 @@ html[data-scene="xin"][data-mode="dark"] .scene-sky {
     rgba(170, 132, 84, 0.12) 100%);
 }
 
+/* ============ 李清照 · 藕花：误入藕花深处，惊起一滩鸥鹭 ============ */
+html[data-scene="yi"] {
+  --ink-mist: 176, 150, 158;
+  --mtn-1: rgba(120, 110, 130, 0.05);
+  --mtn-2: rgba(120, 110, 130, 0.08);
+  --mtn-3: rgba(120, 110, 130, 0.12);
+  --wave-back: rgba(190, 168, 174, 0.11);
+  --wave-front: rgba(150, 160, 176, 0.11);
+}
+
+html[data-scene="yi"] body {
+  background-color: #f7f3ee;
+}
+
+html[data-scene="yi"][data-mode="dark"] {
+  --ink-mist: 202, 176, 184;
+  --card: #201d23;
+  --card-border: #3a3540;
+  --paper-soft: #1b181e;
+  --mtn-1: rgba(205, 185, 196, 0.045);
+  --mtn-2: rgba(205, 185, 196, 0.065);
+  --mtn-3: rgba(205, 185, 196, 0.095);
+  --wave-back: rgba(180, 160, 170, 0.08);
+  --wave-front: rgba(160, 170, 190, 0.09);
+}
+
+html[data-scene="yi"][data-mode="dark"] body {
+  background-color: #171519;
+}
+
+html[data-scene="yi"] .scene-sky {
+  background: linear-gradient(180deg,
+    rgba(170, 160, 182, 0.11) 0%,
+    rgba(206, 198, 204, 0.04) 32%,
+    rgba(238, 230, 228, 0.06) 58%,
+    rgba(224, 190, 194, 0.09) 80%,
+    rgba(214, 170, 182, 0.12) 100%);
+}
+
+html[data-scene="yi"][data-mode="dark"] .scene-sky {
+  background: linear-gradient(180deg,
+    rgba(120, 110, 138, 0.11) 0%,
+    rgba(140, 128, 142, 0.05) 40%,
+    rgba(160, 138, 148, 0.06) 65%,
+    rgba(180, 148, 158, 0.1) 100%);
+}
+
+/* ============ 意境签名景物（诗人点睛元素） ============ */
+.scn {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.9s ease;
+}
+
+html[data-scene="wangwei"] .scn-wangwei,
+html[data-scene="meng"] .scn-meng,
+html[data-scene="libai"] .scn-libai,
+html[data-scene="tao"] .scn-tao,
+html[data-scene="du"] .scn-du,
+html[data-scene="su"] .scn-su,
+html[data-scene="xin"] .scn-xin,
+html[data-scene="yi"] .scn-yi {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 王维：清泉石上流 */
+.scn-spring {
+  left: 22px;
+  bottom: 118px;
+  width: 180px;
+}
+
+.scn-spring path {
+  stroke: rgba(var(--ink-mist), 1);
+  fill: none;
+  stroke-linecap: round;
+}
+
+.scn-spring .spring-shine {
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-dasharray: 12 20;
+  animation: springFlow 5.5s linear infinite;
+}
+
+@keyframes springFlow {
+  to {
+    stroke-dashoffset: -128;
+  }
+}
+
+/* 孟浩然：野旷低树，泊舟烟渚 */
+.scn-shore {
+  left: 2%;
+  bottom: 112px;
+  width: min(300px, 40vw);
+}
+
+.scn-shore .tree-canopy {
+  fill: rgba(var(--ink-mist), 0.5);
+}
+
+.scn-shore .shore-trees path {
+  stroke: rgba(var(--ink-mist), 0.65);
+}
+
+.scn-shore .shore-boat path {
+  stroke: rgba(var(--ink-mist), 0.7);
+}
+
+.scn-shore .boat-hull {
+  fill: rgba(var(--ink-mist), 0.62);
+  stroke: none;
+}
+
+.scn-shore .boat-sail {
+  fill: rgba(var(--ink-mist), 0.4);
+  stroke: none;
+}
+
+/* 李白：月光倒影水柱 */
+.scn-moonpath {
+  right: 13%;
+  top: calc(13% + 160px);
+  bottom: 44px;
+  width: 110px;
+  background: linear-gradient(180deg, rgba(var(--ink-mist), 0.3), rgba(var(--ink-mist), 0.1) 55%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+}
+
+.scn-moonpath::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0 1.5px, transparent 1.5px 9px);
+  animation: reflectShimmer 6s ease-in-out infinite alternate;
+}
+
+html[data-mode="dark"] .scn-moonpath::before {
+  background: repeating-linear-gradient(180deg, rgba(236, 228, 204, 0.2) 0 1.5px, transparent 1.5px 9px);
+}
+
+/* 陶渊明：东篱菊丛 */
+.scn-fence {
+  left: 2%;
+  bottom: 108px;
+  width: min(230px, 36vw);
+}
+
+.scn-fence .fence-wood {
+  stroke: rgba(var(--ink-mist), 0.6);
+}
+
+.scn-fence .fence-mum {
+  fill: rgba(190, 148, 70, 0.85);
+}
+
+html[data-mode="dark"] .scn-fence .fence-mum {
+  fill: rgba(216, 176, 96, 0.8);
+}
+
+/* 杜甫：山巅晨光 */
+.scn-peak {
+  left: calc(10vw - 34px);
+  bottom: 96px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(226, 198, 138, 0.4), rgba(226, 198, 138, 0.12) 45%, transparent 70%);
+  animation: peakBreath 8s ease-in-out infinite alternate;
+}
+
+html[data-mode="dark"] .scn-peak {
+  background: radial-gradient(circle, rgba(226, 202, 150, 0.3), rgba(226, 202, 150, 0.1) 45%, transparent 70%);
+}
+
+@keyframes peakBreath {
+  from {
+    opacity: 0.5;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* 苏轼：赤壁断崖 */
+.scn-cliff {
+  right: 0;
+  bottom: 0;
+  width: 128px;
+  height: min(46vh, 380px);
+}
+
+.scn-cliff .cliff-body {
+  fill: rgba(var(--ink-mist), 0.4);
+}
+
+.scn-cliff .cliff-edge {
+  stroke: rgba(var(--ink-mist), 0.6);
+}
+
+.scn-cliff .cliff-strata {
+  stroke: rgba(var(--ink-mist), 0.4);
+}
+
+/* 辛弃疾：灯火阑珊城郭 */
+.scn-wall {
+  left: 0;
+  right: 0;
+  bottom: 118px;
+  width: 100%;
+  height: 90px;
+}
+
+.scn-wall .wall-body {
+  fill: rgba(var(--ink-mist), 0.15);
+}
+
+.scn-wall .wall-lights circle {
+  fill: rgba(230, 180, 110, 0.85);
+  animation: wallLight 4.6s ease-in-out infinite alternate;
+}
+
+.scn-wall .wall-lights circle:nth-child(2) { animation-delay: -1.4s; }
+.scn-wall .wall-lights circle:nth-child(3) { animation-delay: -2.8s; }
+.scn-wall .wall-lights circle:nth-child(4) { animation-delay: -3.6s; }
+
+@keyframes wallLight {
+  from {
+    opacity: 0.45;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* 李清照：藕花荷塘 */
+.scn-lotus {
+  left: 3%;
+  bottom: 92px;
+  width: min(270px, 42vw);
+}
+
+.scn-lotus .lotus-leaves {
+  fill: rgba(126, 152, 122, 0.3);
+}
+
+.scn-lotus .lotus-stem {
+  stroke: rgba(var(--ink-mist), 0.55);
+}
+
+.scn-lotus .lotus-bloom {
+  fill: rgba(216, 152, 168, 0.82);
+}
+
+.scn-lotus .lotus-boat {
+  fill: rgba(var(--ink-mist), 0.55);
+  stroke: none;
+}
+
+html[data-mode="dark"] .scn-lotus .lotus-leaves {
+  fill: rgba(150, 172, 146, 0.22);
+}
+
+html[data-mode="dark"] .scn-lotus .lotus-bloom {
+  fill: rgba(224, 168, 184, 0.7);
+}
+
+/* 江浪速度按意境分化：湍急 vs 舒缓 */
+html[data-scene="su"] .wv-back { animation-duration: 24s; }
+html[data-scene="su"] .wv-front { animation-duration: 14s; }
+html[data-scene="du"] .wv-back { animation-duration: 26s; }
+html[data-scene="du"] .wv-front { animation-duration: 15s; }
+html[data-scene="meng"] .wv-back { animation-duration: 46s; }
+html[data-scene="meng"] .wv-front { animation-duration: 30s; }
+html[data-scene="yi"] .wv-back { animation-duration: 44s; }
+html[data-scene="yi"] .wv-front { animation-duration: 29s; }
+
+/* 章回过场：切换意境时浮现签名句 */
+.scene-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.scene-flash span {
+  font-family: var(--kai);
+  font-size: clamp(22px, 3.6vw, 40px);
+  letter-spacing: 0.18em;
+  color: var(--text);
+  line-height: 1.8;
+  max-width: 82vw;
+  text-align: center;
+  opacity: 0;
+}
+
+.scene-flash.show span {
+  animation: flashPoem 2.4s ease both;
+}
+
+@keyframes flashPoem {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(6px);
+  }
+
+  18% {
+    opacity: 0.88;
+    filter: blur(0);
+    transform: none;
+  }
+
+  70% {
+    opacity: 0.88;
+  }
+
+  100% {
+    opacity: 0;
+    filter: blur(5px);
+  }
+}
+
+@media (max-width: 720px) {
+  .scn {
+    display: none;
+  }
+}
+
 /* ============ 孤鹜（王勃） ============ */
 
 
@@ -1390,10 +1746,11 @@ html[data-mode="dark"] .duck-shape {
 
 @keyframes duckFly {
   0% { transform: translate(-8vw, 24vh) scaleX(1); }
-  20% { transform: translate(16vw, 17vh); }
-  40% { transform: translate(42vw, 22vh); }
-  60% { transform: translate(68vw, 14vh); }
-  80% { transform: translate(88vw, 20vh); }
+  18% { transform: translate(14vw, 16vh); }
+  38% { transform: translate(40vw, 20vh); }
+  50% { transform: translate(56vw, 33vh); }
+  62% { transform: translate(70vw, 15vh); }
+  80% { transform: translate(88vw, 21vh); }
   100% { transform: translate(108vw, 16vh); }
 }
 
@@ -1425,6 +1782,74 @@ html[data-mode="dark"] .duck-shape {
 @keyframes reedSway {
   from { transform: rotate(-1.6deg); }
   to { transform: rotate(1.6deg); }
+}
+
+/* 意境直达面板（八宫格） */
+.scene-wrap {
+  position: relative;
+}
+
+.scene-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 200;
+  width: min(318px, calc(100vw - 24px));
+  padding: 10px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.scene-panel:not([hidden]) {
+  animation: panelIn 0.18s ease;
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.scene-item {
+  font-family: var(--brush);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.scene-item:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.scene-item.active {
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.scene-item .poet {
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  opacity: 0.75;
 }
 
 /* 意境切换按钮 */
@@ -2318,6 +2743,20 @@ footer a:hover {
     top: 12px;
     right: 12px;
     padding: 6px 10px;
+  }
+
+  /* 小屏减少雾团数量，保帧率 */
+  .m4,
+  .m5 {
+    display: none;
+  }
+
+  /* 小屏意境面板固定于工具条下方屏幕右侧，避免溢出 */
+  .scene-panel {
+    position: fixed;
+    top: 64px;
+    right: 12px;
+    left: auto;
   }
 
   .ink-mountains {
