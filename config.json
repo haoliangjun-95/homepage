@@ -27,38 +27,38 @@
     "subRole": "全栈为业 · 山水为好",
     "motto": "夫君子之行，静以修身，俭以养德。非淡泊无以明志，非宁静无以致远。夫学须静也!",
     "tags": [
-      "INFJ",
+      "全栈开发",
+      "INFP",
       "摩羯座",
       "户外徒步",
       "马拉松",
-      "摄影",
-      "全栈开发"
+      "摄影"
     ]
   },
   "stats": [
     {
       "icon": "medal",
       "label": "全马 PB",
-      "value": "3:58:42",
+      "value": "3:27:45",
+      "unit": ""
+    },
+    {
+      "icon": "medal",
+      "label":  "半马 PB",
+      "value": "1:34:48",
+      "unit": ""
+    },
+    {
+      "icon": "medal",
+      "label":  "5KM PB",
+      "value": "19:42",
       "unit": ""
     },
     {
       "icon": "run",
       "label": "马拉松完赛",
-      "value": 6,
+      "value": "6",
       "unit": "场"
-    },
-    {
-      "icon": "route",
-      "label": "年度跑量",
-      "value": 1200,
-      "unit": "km"
-    },
-    {
-      "icon": "mountain",
-      "label": "徒步线路",
-      "value": 12,
-      "unit": "条"
     }
   ],
   "photos": {
@@ -70,8 +70,8 @@
         "image": ""
       },
       {
-        "title": "赛道",
-        "description": "马拉松瞬间",
+        "title": "旅行",
+        "description": "走走停停",
         "image": ""
       },
       {
@@ -85,19 +85,20 @@
     "tech": [
       "Java",
       "Spring Boot",
-      "Vue.js",
-      "JavaScript",
+      "Vue",
       "MySQL",
       "Redis",
+      "RocketMQ",
+      "RabbmitMQ",
       "Docker",
       "Nginx"
     ],
     "gear": [
-      "索康尼 跑鞋",
-      "Garmin 手表",
-      "Sony 相机",
-      "小鹰 背包",
-      "捷安特 单车"
+      "佳能相机 R6 Mark 2代",
+      "RF 24-105 F4",
+      "RF 50 F1.4",
+      "RF 28 F2.8",
+      "美利达 特斯拉 95"
     ]
   },
   "quotes": [
@@ -247,7 +248,7 @@
     },
     {
       "type": "wechat",
-      "url": "javascript:void(0)",
+      "url": "#",
       "tip": "赞助",
       "popup": "./static/img/wxzsm.webp"
     }

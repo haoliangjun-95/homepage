@@ -18,8 +18,12 @@ var InkFX = (function () {
   var lastFlierAt = 0;
   var nextFlierIn = 0;
   var rafId = 0;
+  var sceneT0 = 0;
+  var lastNow = 0;
+  var initialized = false;
 
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var reduced = !!(motionQuery && motionQuery.matches);
 
   /* 各意境的粒子配方（color 为宣纸模式，colorDark 为夜墨模式） */
   var CONFIGS = {
@@ -277,22 +281,26 @@ var InkFX = (function () {
   var t = 0;
 
   function tick(now) {
-    rafId = requestAnimationFrame(tick);
-    if (!ctx) {
-      return;
-    }
+    rafId = 0;
     var conf = CONFIGS[scene];
-    t = now / 1000;
-    ctx.clearRect(0, 0, W, H);
-    if (!conf) {
+    if (!ctx || !conf || reduced || document.hidden) {
       return;
     }
+    rafId = requestAnimationFrame(tick);
+    t = now / 1000;
+    /* 按真实帧间隔推进，120Hz 与掉帧时速度保持一致 */
+    var dt = lastNow ? Math.min(0.05, Math.max(0, (now - lastNow) / 1000)) : 0.016;
+    lastNow = now;
+    var k = dt * 60;
+    ctx.clearRect(0, 0, W, H);
+    /* 切入场景时粒子淡入，与 CSS 层 0.9s 过渡同步 */
+    ctx.globalAlpha = Math.min(1, Math.max(0, (now - sceneT0) / 900));
 
     /* 粒子更新与绘制 */
     for (var i = 0; i < particles.length; i++) {
       var p = particles[i];
       if (p.type === 'fog') {
-        p.x += p.vx * 0.016;
+        p.x += p.vx * dt;
         var y = p.y + Math.sin(t * 0.2 + p.phase) * 8;
         ctx.save();
         ctx.translate(p.x, y);
@@ -305,32 +313,32 @@ var InkFX = (function () {
         if (p.x < -p.w) { p.x = W + p.w * 0.5; }
         if (p.x > W + p.w) { p.x = -p.w * 0.5; }
       } else if (p.type === 'glint') {
-        p.x += p.vx * 0.016;
-        p.y += p.vy * 0.016;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
         var a = 0.18 + 0.3 * (0.5 + 0.5 * Math.sin(t * p.tw + p.phase));
         softDot(p.x, p.y, p.r, p.col, a);
         if (p.x > W + 8) { p.x = -8; }
         if (p.x < -8) { p.x = W + 8; }
         if (p.y < H * 0.55 || p.y > H + 6) { p.y = rnd(0.6, 0.94) * H; }
       } else if (p.type === 'firefly') {
-        p.x += p.vx * 0.016 + Math.sin(t * 0.6 + p.phase) * 0.2;
-        p.y += p.vy * 0.016;
+        p.x += p.vx * dt + Math.sin(t * 0.6 + p.phase) * 0.2 * k;
+        p.y += p.vy * dt;
         var af = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(t * p.tw + p.phase));
         softDot(p.x, p.y, p.r, p.col, af);
         if (p.x < -10) { p.x = W + 10; }
         if (p.x > W + 10) { p.x = -10; }
         if (p.y < H * 0.25 || p.y > H) { p.vy *= -1; }
       } else if (p.type === 'petal') {
-        p.y += p.vy * 0.016;
-        p.x += Math.sin(t * 0.8 + p.phase) * 0.35;
-        p.rot += p.vr * 0.016;
+        p.y += p.vy * dt;
+        p.x += Math.sin(t * 0.8 + p.phase) * 0.35 * k;
+        p.rot += p.vr * dt;
         /* 鼠标靠近散开 */
         var dx = p.x - mouse.x, dy = p.y - mouse.y;
         var d2 = dx * dx + dy * dy;
         if (conf.mouse === 'repel' && d2 < 8100) {
           var d = Math.sqrt(d2) || 1;
-          p.x += (dx / d) * 1.6;
-          p.y += (dy / d) * 1.2;
+          p.x += (dx / d) * 1.6 * k;
+          p.y += (dy / d) * 1.2 * k;
         }
         ctx.save();
         ctx.translate(p.x, p.y);
@@ -349,7 +357,7 @@ var InkFX = (function () {
         if (conf.mouse === 'drift') {
           vx += Math.max(-14, Math.min(14, (mouse.x - W / 2) * 0.02)) * p.depth;
         }
-        p.x += vx * 0.016;
+        p.x += vx * dt;
         ctx.beginPath();
         ctx.fillStyle = 'rgba(' + p.col[0] + ',' + p.col[1] + ',' + p.col[2] + ',' + (0.05 + p.depth * 0.035) + ')';
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -357,8 +365,8 @@ var InkFX = (function () {
         if (p.x < -p.r * 2) { p.x = W + p.r; }
         if (p.x > W + p.r * 2) { p.x = -p.r; }
       } else if (p.type === 'rain') {
-        p.x += p.vx * 0.016;
-        p.y += p.vy * 0.016;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
         ctx.beginPath();
         ctx.strokeStyle = 'rgba(' + p.col[0] + ',' + p.col[1] + ',' + p.col[2] + ',' + p.alpha + ')';
         ctx.lineWidth = 1;
@@ -374,8 +382,8 @@ var InkFX = (function () {
         var dl2 = dlx * dlx + dly * dly;
         if (conf.mouse === 'repel' && dl2 < 10000) {
           var dl = Math.sqrt(dl2) || 1;
-          p.x += (dlx / dl) * 1.1;
-          p.y += (dly / dl) * 0.8;
+          p.x += (dlx / dl) * 1.1 * k;
+          p.y += (dly / dl) * 0.8 * k;
         }
         var al = 0.3 + 0.4 * (0.5 + 0.5 * Math.sin(t * p.tw + p.phase));
         var ly = p.y + Math.sin(t * 0.5 + p.phase) * p.bob;
@@ -402,8 +410,8 @@ var InkFX = (function () {
 
     for (var ri = ripples.length - 1; ri >= 0; ri--) {
       var rp = ripples[ri];
-      rp.r += 0.55;
-      rp.alpha *= 0.985;
+      rp.r += 0.55 * k;
+      rp.alpha *= Math.pow(0.985, k);
       if (rp.alpha < 0.02) {
         ripples.splice(ri, 1);
         continue;
@@ -426,6 +434,7 @@ var InkFX = (function () {
         fliers.splice(fi, 1);
       }
     }
+    ctx.globalAlpha = 1;
   }
 
   /* ---------- 尺寸与初始化 ---------- */
@@ -433,51 +442,128 @@ var InkFX = (function () {
     if (!canvas) {
       return;
     }
-    DPR = Math.min(2, window.devicePixelRatio || 1);
     W = window.innerWidth;
     H = window.innerHeight;
-    canvas.width = W * DPR;
-    canvas.height = H * DPR;
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    /* 大屏高 DPR 时给画布像素总量封顶，软粒子不需要逐像素精度 */
+    var pixels = W * H;
+    if (pixels * DPR * DPR > 6000000) {
+      DPR = Math.max(1, Math.sqrt(6000000 / pixels));
+    }
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
     canvas.style.width = W + 'px';
     canvas.style.height = H + 'px';
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
 
+  function startLoop() {
+    if (rafId || !ctx || !CONFIGS[scene] || reduced || document.hidden) {
+      return;
+    }
+    lastNow = 0;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  /* 无 Canvas 配方的意境（王维/王勃/李白）停止空转循环，只清一次画布 */
+  function stopLoop() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    if (ctx) {
+      ctx.globalAlpha = 1;
+      ctx.clearRect(0, 0, W, H);
+    }
+    lastNow = 0;
+  }
+
   function setScene(next) {
     scene = next;
     buildParticles();
+    sceneT0 = performance.now();
+    if (!CONFIGS[scene] || reduced) {
+      stopLoop();
+    } else {
+      startLoop();
+    }
   }
 
   function init() {
     if (reduced) {
       return;
     }
-    canvas = document.getElementById('fx-canvas');
-    if (!canvas || !canvas.getContext) {
-      return;
-    }
-    ctx = canvas.getContext('2d');
-    resize();
-    window.addEventListener('resize', function () {
+    if (!initialized) {
+      canvas = document.getElementById('fx-canvas');
+      if (!canvas || !canvas.getContext) {
+        return;
+      }
+      ctx = canvas.getContext('2d');
+      if (!ctx) {
+        return;
+      }
+      initialized = true;
       resize();
-      buildParticles();
-    });
-    window.addEventListener('mousemove', function (e) {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    }, { passive: true });
-    window.addEventListener('mouseout', function () {
-      mouse.x = -9999;
-      mouse.y = -9999;
-    });
+      var resizeTimer = 0;
+      window.addEventListener('resize', function () {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(function () {
+          if (!ctx || reduced) {
+            return;
+          }
+          resize();
+          buildParticles();
+          if (CONFIGS[scene]) {
+            startLoop();
+          }
+        }, 150);
+      });
+      window.addEventListener('mousemove', function (e) {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      }, { passive: true });
+      window.addEventListener('mouseout', function () {
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
+      /* 页面切到后台时停止绘制，回来时接着画（不重复淡入） */
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          stopLoop();
+        } else {
+          sceneT0 = performance.now() - 900;
+          startLoop();
+        }
+      });
+    }
     setScene(document.documentElement.dataset.scene || 'wangbo');
-    rafId = requestAnimationFrame(tick);
+  }
+
+  /* 系统“减少动态效果”偏好运行中变化时，也要即时停/启 Canvas */
+  function onMotionChange() {
+    reduced = !!(motionQuery && motionQuery.matches);
+    if (reduced) {
+      stopLoop();
+    } else {
+      init();
+    }
+  }
+
+  function boot() {
+    if (motionQuery) {
+      if (motionQuery.addEventListener) {
+        motionQuery.addEventListener('change', onMotionChange);
+      } else if (motionQuery.addListener) {
+        motionQuery.addListener(onMotionChange);
+      }
+    }
+    init();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', boot);
   } else {
-    init();
+    boot();
   }
 
   return { setScene: setScene };

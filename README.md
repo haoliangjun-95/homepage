@@ -11,9 +11,9 @@
 
 ## 特效
 
-- **CSS/SVG 层**：卷轴开场、逐字墨显、盖印呼吸、四层滚动视差、水面倒影扭曲、孤鹜孤帆仙鹤飞鸟、远山漂移、墨浪川流
+- **CSS/SVG 层**：卷轴开场、逐字墨显、盖印呼吸、四层滚动视差、水面倒影扭曲、孤鹜孤帆仙鹤飞鸟（振翅/轻摇）、远山漂移、墨浪川流、九意境签名景物微动（清泉、岸树、泊舟、菊瓣、山巅、断崖、灯火、荷瓣）
 - **Canvas 层**（诗人专属）：江雾/雨丝/月光碎纹/萤火/菊瓣/云海/波光/灯火摇曳 + 鼠标互动（水纹晕开/菊瓣散开/云海跟随/灯火散开）
-- 小屏与低内存设备自动粒子减半、停用视差；`prefers-reduced-motion` 全量降级
+- 小屏与低内存设备自动粒子减半、停用视差；非当前意境的景物动画暂停，离屏板块标题动画暂停；Canvas 按真实帧间隔步进并限制画布像素总量；`prefers-reduced-motion` 全量降级（运行中切换即时生效）
 
 ## 板块
 
@@ -35,6 +35,18 @@ server {
     index index.html;
 
     error_page 404 /404.html;
+
+    # 安全响应头（若不用 51.la 统计，可从 CSP 中去掉 https://*.51.la）
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.51.la; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.51.la; connect-src 'self' https://*.51.la; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
+    # 禁止访问隐藏文件/目录（.git、.idea 等），保留 .well-known 供证书签发
+    location ~ /\.(?!well-known) {
+        deny all;
+    }
 
     location / {
         try_files $uri $uri/ /index.html;

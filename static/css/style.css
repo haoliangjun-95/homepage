@@ -390,6 +390,13 @@ body::after {
   inset: -20%;
   z-index: -2;
   pointer-events: none;
+}
+
+/* 仅桌面端启用滚动视差时才提升合成层，平时把层内存还给浏览器 */
+html.parallax .ink-flow,
+html.parallax .ink-clouds,
+html.parallax .ink-mountains,
+html.parallax .ink-waves {
   will-change: transform;
 }
 
@@ -405,7 +412,6 @@ html[data-mode="dark"] {
   position: absolute;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(var(--ink-mist), 0.09) 0%, rgba(var(--ink-mist), 0.035) 42%, transparent 68%);
-  will-change: transform;
 }
 
 .mist.accent {
@@ -522,7 +528,6 @@ html[data-mode="dark"] .water-reflect::after {
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  will-change: transform;
 }
 
 .wv {
@@ -574,7 +579,6 @@ html[data-mode="dark"] .water-reflect::after {
   border-radius: 50%;
   background: radial-gradient(circle, rgba(var(--ink-mist), 0.4) 0%, rgba(var(--ink-mist), 0.12) 55%, transparent 75%);
   animation: moteRise linear infinite;
-  will-change: transform, opacity;
 }
 
 @keyframes moteRise {
@@ -725,7 +729,6 @@ html[data-mode="dark"] .ink-moon::after {
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(var(--ink-mist), 0.055) 0%, rgba(var(--ink-mist), 0.02) 45%, transparent 70%);
   animation: cloudDrift linear infinite;
-  will-change: transform;
 }
 
 .c1 { top: 15%; animation-duration: 150s; animation-delay: -30s; }
@@ -779,11 +782,13 @@ html[data-mode="dark"] .ink-moon::after {
   top: 0;
   width: 52px;
   animation: birdFly linear infinite;
-  will-change: transform;
 }
 
 .bird path {
   stroke: rgba(var(--ink-mist), 0.6);
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+  animation: birdFlap 1.15s ease-in-out infinite alternate;
 }
 
 .bird.b1 { animation-duration: 95s; }
@@ -795,12 +800,22 @@ html[data-mode="dark"] .ink-moon::after {
   animation-delay: -70s;
 }
 
+.bird.b2 path {
+  animation-duration: 1.45s;
+  animation-delay: -0.4s;
+}
+
 @keyframes birdFly {
   0% { transform: translate(-6vw, 32vh); }
   25% { transform: translate(24vw, 24vh); }
   50% { transform: translate(55vw, 34vh); }
   75% { transform: translate(82vw, 22vh); }
   100% { transform: translate(106vw, 30vh); }
+}
+
+@keyframes birdFlap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0.55); }
 }
 
 /* ============ 意境切换：王维·山水 / 王勃·落霞 ============ */
@@ -1020,13 +1035,23 @@ html[data-scene="libai"] .mote:nth-child(even) {
   z-index: -1;
   pointer-events: none;
   animation: sailVoyage 170s linear infinite;
-  will-change: transform;
 }
 
 .sail-hull { fill: rgba(var(--ink-mist), 0.55); }
 .sail-mast { stroke: rgba(var(--ink-mist), 0.5); stroke-width: 2; fill: none; }
 .sail-main { fill: rgba(var(--ink-mist), 0.26); }
 .sail-front { fill: rgba(var(--ink-mist), 0.36); }
+
+.sail-boat {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sailBob 5.6s ease-in-out infinite alternate;
+}
+
+@keyframes sailBob {
+  from { transform: translateY(0) rotate(-0.7deg); }
+  to { transform: translateY(-1.4px) rotate(0.7deg); }
+}
 
 @keyframes sailVoyage {
   0% {
@@ -1049,7 +1074,6 @@ html[data-scene="libai"] .mote:nth-child(even) {
   z-index: -1;
   pointer-events: none;
   animation: craneGlide 110s ease-in-out infinite;
-  will-change: transform;
 }
 
 .crane-wing-up,
@@ -1068,6 +1092,20 @@ html[data-scene="libai"] .mote:nth-child(even) {
   stroke: rgba(var(--ink-mist), 0.55);
   stroke-width: 1.2;
   fill: none;
+}
+
+.crane-wing-up,
+.crane-wing-down {
+  transform-box: fill-box;
+  animation: craneFlap 3.4s ease-in-out infinite alternate;
+}
+
+.crane-wing-up { transform-origin: 0% 100%; }
+.crane-wing-down { transform-origin: 0% 0%; }
+
+@keyframes craneFlap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0.76); }
 }
 
 html[data-mode="dark"] .crane-wing-up,
@@ -1109,7 +1147,7 @@ html[data-mode="dark"] .crane-body {
 .wv-scene,
 .wb-scene,
 .lb-scene {
-  transition: opacity 0.9s ease;
+  transition: opacity 0.9s ease, visibility 0.9s ease;
 }
 
 /* 默认全部隐藏，各场景显式点亮自己的元素 */
@@ -1143,6 +1181,7 @@ html[data-scene="libai"] .lb-scene {
 html[data-scene="wangwei"] .scene-sky {
   opacity: 0;
   visibility: hidden;
+  animation: none;
 }
 
 /* 江浪与倒影：东篱/灯火无江面 */
@@ -1435,10 +1474,13 @@ html[data-scene="yi"][data-mode="dark"] .scene-sky {
   top: 0;
   left: 0;
   height: 2px;
-  width: 0;
+  width: 100%;
   z-index: 90;
   background: linear-gradient(90deg, var(--accent), var(--cyan));
   pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
 }
 
 /* ============ 意境签名景物（诗人点睛元素） ============ */
@@ -1448,7 +1490,7 @@ html[data-scene="yi"][data-mode="dark"] .scene-sky {
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.9s ease;
+  transition: opacity 0.9s ease, visibility 0.9s ease;
 }
 
 html[data-scene="wangwei"] .scn-wangwei,
@@ -1461,6 +1503,41 @@ html[data-scene="xin"] .scn-xin,
 html[data-scene="yi"] .scn-yi {
   opacity: 1;
   visibility: visible;
+}
+
+/* 只让当前意境的景物动起来：隐藏层保留淡出过渡，但动画先暂停，避免离屏合成与绘制 */
+.scn,
+.scn::before,
+.scn::after,
+.scn *,
+.scn *::before,
+.scn *::after,
+:is(.wv-scene, .wb-scene, .lb-scene),
+:is(.wv-scene, .wb-scene, .lb-scene)::before,
+:is(.wv-scene, .wb-scene, .lb-scene)::after,
+:is(.wv-scene, .wb-scene, .lb-scene) *,
+:is(.wv-scene, .wb-scene, .lb-scene) *::before,
+:is(.wv-scene, .wb-scene, .lb-scene) *::after {
+  animation-play-state: var(--scene-play, paused) !important;
+}
+
+html[data-scene="wangwei"] .wv-scene,
+html[data-scene="wangwei"] .scn-wangwei,
+html[data-scene="wangbo"] .wb-scene,
+html[data-scene="libai"] .lb-scene,
+html[data-scene="libai"] .scn-libai,
+html[data-scene="meng"] .scn-meng,
+html[data-scene="tao"] .scn-tao,
+html[data-scene="du"] .scn-du,
+html[data-scene="su"] .scn-su,
+html[data-scene="xin"] .scn-xin,
+html[data-scene="yi"] .scn-yi {
+  --scene-play: running;
+}
+
+/* 孟浩然共用明月（带 wv/lb 类），需要单独唤醒 */
+html[data-scene="meng"] .ink-moon {
+  --scene-play: running;
 }
 
 /* 王维：清泉石上流 */
@@ -1503,6 +1580,17 @@ html[data-scene="yi"] .scn-yi {
   stroke: rgba(var(--ink-mist), 0.65);
 }
 
+.scn-shore .shore-trees {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: shoreSway 8.5s ease-in-out infinite alternate;
+}
+
+@keyframes shoreSway {
+  from { transform: rotate(-0.6deg); }
+  to { transform: rotate(0.6deg); }
+}
+
 .scn-shore .shore-boat path {
   stroke: rgba(var(--ink-mist), 0.7);
 }
@@ -1515,6 +1603,24 @@ html[data-scene="yi"] .scn-yi {
 .scn-shore .boat-sail {
   fill: rgba(var(--ink-mist), 0.4);
   stroke: none;
+}
+
+/* 泊舟轻摇（烟渚/藕花共用） */
+.scn-shore .shore-boat,
+.scn-lotus .lotus-boat {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: boatBob 5.6s ease-in-out infinite alternate;
+}
+
+.scn-lotus .lotus-boat {
+  animation-duration: 6.4s;
+  animation-delay: -1.8s;
+}
+
+@keyframes boatBob {
+  from { transform: translateY(0) rotate(-0.8deg); }
+  to { transform: translateY(-1.6px) rotate(0.8deg); }
 }
 
 /* 李白：月光倒影水柱 */
@@ -1557,6 +1663,28 @@ html[data-mode="dark"] .scn-moonpath::before {
 
 html[data-mode="dark"] .scn-fence .fence-mum {
   fill: rgba(216, 176, 96, 0.8);
+}
+
+/* 菊瓣轻摇：逐朵错开，避免整片同频摆动 */
+.scn-fence .fence-mum circle {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mumSway 5.2s ease-in-out infinite alternate;
+}
+
+.scn-fence .fence-mum circle:nth-child(2n) {
+  animation-delay: -1.4s;
+  animation-duration: 6.1s;
+}
+
+.scn-fence .fence-mum circle:nth-child(3n) {
+  animation-delay: -2.6s;
+  animation-duration: 4.5s;
+}
+
+@keyframes mumSway {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-0.8px) scale(1.08); }
 }
 
 /* 杜甫：山巅晨光 */
@@ -1604,6 +1732,12 @@ html[data-mode="dark"] .scn-peak {
 
 .scn-cliff .cliff-strata {
   stroke: rgba(var(--ink-mist), 0.4);
+  animation: cliffShimmer 9s ease-in-out infinite alternate;
+}
+
+@keyframes cliffShimmer {
+  from { opacity: 0.45; }
+  to { opacity: 0.9; }
 }
 
 /* 辛弃疾：灯火阑珊城郭 */
@@ -1624,9 +1758,9 @@ html[data-mode="dark"] .scn-peak {
   animation: wallLight 4.6s ease-in-out infinite alternate;
 }
 
-.scn-wall .wall-lights circle:nth-child(2) { animation-delay: -1.4s; }
-.scn-wall .wall-lights circle:nth-child(3) { animation-delay: -2.8s; }
-.scn-wall .wall-lights circle:nth-child(4) { animation-delay: -3.6s; }
+.scn-wall .wall-lights circle:nth-child(2) { animation-delay: -1.4s; animation-duration: 3.8s; }
+.scn-wall .wall-lights circle:nth-child(3) { animation-delay: -2.8s; animation-duration: 5.6s; }
+.scn-wall .wall-lights circle:nth-child(4) { animation-delay: -3.6s; animation-duration: 4.2s; }
 
 @keyframes wallLight {
   from {
@@ -1647,6 +1781,14 @@ html[data-mode="dark"] .scn-peak {
 
 .scn-lotus .lotus-leaves {
   fill: rgba(126, 152, 122, 0.3);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: lotusLeafSway 7.5s ease-in-out infinite alternate;
+}
+
+@keyframes lotusLeafSway {
+  from { transform: rotate(-0.8deg) scaleX(0.99); }
+  to { transform: rotate(0.8deg) scaleX(1.015); }
 }
 
 .scn-lotus .lotus-stem {
@@ -1655,6 +1797,14 @@ html[data-mode="dark"] .scn-peak {
 
 .scn-lotus .lotus-bloom {
   fill: rgba(216, 152, 168, 0.82);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: lotusSway 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes lotusSway {
+  from { transform: rotate(-1.5deg); }
+  to { transform: rotate(1.5deg); }
 }
 
 .scn-lotus .lotus-boat {
@@ -1679,6 +1829,16 @@ html[data-scene="meng"] .wv-back { animation-duration: 46s; }
 html[data-scene="meng"] .wv-front { animation-duration: 30s; }
 html[data-scene="yi"] .wv-back { animation-duration: 44s; }
 html[data-scene="yi"] .wv-front { animation-duration: 29s; }
+
+/* 东篱/灯火无江面：隐藏时暂停江浪动画，省合成开销 */
+html[data-scene="tao"] .wv,
+html[data-scene="xin"] .wv,
+html[data-scene="tao"] .water-reflect::before,
+html[data-scene="tao"] .water-reflect::after,
+html[data-scene="xin"] .water-reflect::before,
+html[data-scene="xin"] .water-reflect::after {
+  animation-play-state: paused;
+}
 
 /* 章回过场：切换意境时浮现签名句 */
 .scene-flash {
@@ -1745,11 +1905,13 @@ html[data-scene="yi"] .wv-front { animation-duration: 29s; }
   top: 0;
   width: 96px;
   animation: duckFly 150s linear infinite;
-  will-change: transform;
 }
 
 .duck-shape {
   fill: rgba(140, 84, 62, 0.6);
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+  animation: duckBob 4.6s ease-in-out infinite alternate;
 }
 
 html[data-mode="dark"] .duck-shape {
@@ -1766,6 +1928,11 @@ html[data-mode="dark"] .duck-shape {
   100% { transform: translate(108vw, 16vh); }
 }
 
+@keyframes duckBob {
+  from { transform: translateY(0) scaleY(1); }
+  to { transform: translateY(-0.8px) scaleY(0.92); }
+}
+
 /* 芦苇 */
 .ink-reeds {
   position: fixed;
@@ -1776,6 +1943,7 @@ html[data-mode="dark"] .duck-shape {
   z-index: -1;
   pointer-events: none;
   transform-origin: 50% 100%;
+  animation: reedSway 7s ease-in-out infinite alternate;
 }
 
 .reed-stalks {
@@ -1784,11 +1952,6 @@ html[data-mode="dark"] .duck-shape {
 
 .reed-heads {
   fill: rgba(var(--ink-mist), 0.6);
-}
-
-.ink-reeds .reed-stalks {
-  transform-origin: 50% 100%;
-  animation: reedSway 7s ease-in-out infinite alternate;
 }
 
 @keyframes reedSway {
@@ -2167,6 +2330,12 @@ html[data-mode="dark"] .duck-shape {
   background: linear-gradient(180deg, var(--card-border), transparent);
 }
 
+/* 离屏板块暂停标题鎏金/流墨动画（由 JS 按视口添加 anim-pause） */
+.section.anim-pause .section-title,
+.section.anim-pause .section-title::after {
+  animation-play-state: paused;
+}
+
 .title-ico {
   display: flex;
   color: var(--accent);
@@ -2213,7 +2382,7 @@ html[data-mode="dark"] .duck-shape {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.35s ease;
+  transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.35s ease, box-shadow 0.3s ease;
 }
 
 .stat-card:hover {
@@ -2272,7 +2441,7 @@ html[data-mode="dark"] .duck-shape {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.35s ease;
+  transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.35s ease, box-shadow 0.3s ease;
 }
 
 .photo-card:hover {
@@ -2427,7 +2596,7 @@ html[data-mode="dark"] .duck-shape {
   border-radius: 6px;
   padding: 16px;
   min-height: 92px;
-  transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.35s ease;
+  transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.35s ease, box-shadow 0.3s ease;
 }
 
 .project-card:hover {
