@@ -177,7 +177,7 @@
       "items": [
         {
           "title": "homepage",
-          "description": "当前网站源代码，基于开源项目二次开发",
+          "description": "当前网站的源代码，偏文学风",
           "url": "https://github.com/haoliangjun-95/homepage",
           "image": "./static/img/homepage.png"
         },
