@@ -424,6 +424,28 @@ var SCENE_POETS = {
 
 var SCENE_ORDER = ['wangwei', 'wangbo', 'libai', 'meng', 'tao', 'du', 'su', 'xin', 'yi'];
 
+/* defaultScene 支持拼音 id、诗人名或意境名，例如 wangbo / 王勃 / 落霞 / 王勃·落霞 */
+function normalizeSceneName(value) {
+  if (typeof value !== 'string') {
+    return null;
+  }
+  var v = value.trim();
+  if (!v) {
+    return null;
+  }
+  if (SCENE_ORDER.indexOf(v) !== -1) {
+    return v;
+  }
+  var compact = v.replace(/[·・•\s]/g, '');
+  for (var i = 0; i < SCENE_ORDER.length; i++) {
+    var id = SCENE_ORDER[i];
+    if (v === SCENE_POETS[id] || v === SCENE_NAMES[id] || compact === SCENE_POETS[id] + SCENE_NAMES[id]) {
+      return id;
+    }
+  }
+  return null;
+}
+
 function initSceneToggle() {
   var root = document.documentElement;
   var btn = document.getElementById('scene-toggle');
@@ -456,16 +478,19 @@ function initSceneToggle() {
     });
   }
 
-  function applyScene(next) {
+  function applyScene(next, options) {
+    options = options || {};
     root.dataset.scene = next;
-    try {
-      localStorage.setItem('scene', next);
-    } catch (e) { /* 忽略 */ }
+    if (options.persist !== false) {
+      try {
+        localStorage.setItem('scene', next);
+      } catch (e) { /* 忽略 */ }
+    }
     /* 印色引导：用户未手动选过印色时，切换到该意境的本命印色 */
     if (!accentIsCustom()) {
       applyAccent(NATIVE_ACCENT[next] || 'zhusha');
     }
-    if (window.CONFIG && CONFIG.site) {
+    if (options.refreshContent !== false && window.CONFIG && CONFIG.site) {
       renderQuotes();
       applySceneProfile();
       observeReveals('.quote-item');
@@ -473,7 +498,9 @@ function initSceneToggle() {
     if (window.InkFX && InkFX.setScene) {
       InkFX.setScene(next);
     }
-    showSceneFlash(next);
+    if (options.flash !== false) {
+      showSceneFlash(next);
+    }
     renderBtn();
     renderPanel();
   }
@@ -566,6 +593,7 @@ function initSceneToggle() {
   });
 
   renderBtn();
+  return { apply: applyScene };
 }
 
 /* 滚动晕入：板块元素进入视口时墨晕显现（可重复用于新渲染的元素） */
@@ -780,6 +808,38 @@ function initSectionAnimationGate() {
   });
 }
 
+/* 是否已有用户手动选择的意境（localStorage 中的合法值） */
+function hasSavedScene() {
+  try {
+    var sc = localStorage.getItem('scene');
+    return SCENE_ORDER.indexOf(sc) !== -1;
+  } catch (e) {
+    return false;
+  }
+}
+
+/* 应用 config.json 的 defaultScene：仅限无本地手动选择时，且不写入本地记忆 */
+function applyConfiguredDefaultScene() {
+  if (hasSavedScene()) {
+    return;
+  }
+  var rawDefault = CONFIG && CONFIG.defaultScene;
+  if (rawDefault == null || rawDefault === '') {
+    return;
+  }
+  var configured = normalizeSceneName(rawDefault);
+  if (!configured) {
+    console.warn('config.json 的 defaultScene 无效（可用诗人名、意境名或拼音 id）：' + rawDefault);
+    return;
+  }
+  if (document.documentElement.dataset.scene === configured) {
+    return;
+  }
+  if (sceneController && sceneController.apply) {
+    sceneController.apply(configured, { persist: false, flash: false, refreshContent: false });
+  }
+}
+
 /* 界面交互不依赖配置，DOM 就绪即初始化（面板/按钮即刻可用） */
 initAccentSwitch();
 /* 印色引导：未手动选过印色时，按当前意境落到本命印色 */
@@ -787,7 +847,7 @@ if (!accentIsCustom()) {
   applyAccent(NATIVE_ACCENT[document.documentElement.dataset.scene || 'wangbo'] || 'zhusha');
 }
 initModeToggle();
-initSceneToggle();
+var sceneController = initSceneToggle();
 initMotes();
 initRipple();
 initParallax();
@@ -799,6 +859,7 @@ CONFIG_READY.then(function () {
     return;
   }
   renderPage();
+  applyConfiguredDefaultScene();
   applySceneProfile();
   initCountUp();
   renderQuotes();

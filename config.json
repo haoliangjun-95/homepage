@@ -1,4 +1,5 @@
 {
+  "defaultScene": "李白",
   "site": {
     "title": "皓亮君的主页",
     "description": "一纸水墨——写代码，也跑山海",
@@ -83,22 +84,18 @@
   },
   "badges": {
     "tech": [
-      "Java",
-      "Spring Boot",
-      "Vue",
-      "MySQL",
-      "Redis",
-      "RocketMQ",
-      "RabbmitMQ",
-      "Docker",
-      "Nginx"
+      "Claude Code",
+      "Codex",
+      "DeepSeek Harness",
+      "WorkBuddy",
+      "Qoder"
     ],
     "gear": [
+      "Mac Mini M5 Pro 64G",
       "佳能相机 R6 Mark 2代",
       "RF 24-105 F4",
       "RF 50 F1.4",
-      "RF 28 F2.8",
-      "美利达 特斯拉 95"
+      "RF 28 F2.8"
     ]
   },
   "quotes": [
@@ -145,14 +142,6 @@
       "author": "王勃《滕王阁序》"
     },
     {
-      "text": "渔舟唱晚，响穷彭蠡之滨；雁阵惊寒，声断衡阳之浦。",
-      "author": "王勃《滕王阁序》"
-    },
-    {
-      "text": "潦水尽而寒潭清，烟光凝而暮山紫。",
-      "author": "王勃《滕王阁序》"
-    },
-    {
       "text": "天高地迥，觉宇宙之无穷；兴尽悲来，识盈虚之有数。",
       "author": "王勃《滕王阁序》"
     },
@@ -169,6 +158,14 @@
       "author": "王勃《滕王阁序》"
     },
     {
+      "text": "渔舟唱晚，响穷彭蠡之滨；雁阵惊寒，声断衡阳之浦。",
+      "author": "王勃《滕王阁序》"
+    },
+    {
+      "text": "潦水尽而寒潭清，烟光凝而暮山紫。",
+      "author": "王勃《滕王阁序》"
+    },
+    {
       "text": "海内存知己，天涯若比邻。",
       "author": "王勃《送杜少府之任蜀州》"
     }
@@ -177,6 +174,14 @@
     {
       "text": "长风破浪会有时，直挂云帆济沧海。",
       "author": "李白《行路难》"
+    },
+    {
+      "text": "大鹏一日同风起，扶摇直上九万里。",
+      "author": "李白《上李邕》"
+    },
+    {
+      "text": "人生得意须尽欢，莫使金樽空对月。",
+      "author": "李白《将进酒》"
     },
     {
       "text": "孤帆远影碧空尽，唯见长江天际流。",
@@ -199,16 +204,8 @@
       "author": "李白《望天门山》"
     },
     {
-      "text": "大鹏一日同风起，扶摇直上九万里。",
-      "author": "李白《上李邕》"
-    },
-    {
       "text": "我寄愁心与明月，随君直到夜郎西。",
       "author": "李白《闻王昌龄左迁龙标遥有此寄》"
-    },
-    {
-      "text": "人生得意须尽欢，莫使金樽空对月。",
-      "author": "李白《将进酒》"
     }
   ],
   "timeline": [
@@ -285,7 +282,7 @@
       ]
     },
     {
-      "name": "码上之作",
+      "name": "个人开源",
       "icon": "project",
       "items": [
         {
@@ -296,13 +293,19 @@
         },
         {
           "title": "微痕",
-          "description": "微站源代码",
+          "description": "微痕网站源代码",
           "url": "https://github.com/haoliangjun-95/weread-mark",
           "image": "./static/img/wemark.png"
         },
         {
+          "title": "soloGallery",
+          "description": "个人摄影集源代码，相比开源的photoprism要更轻量化",
+          "url": "https://github.com/haoliangjun-95/weread-mark",
+          "image": "./static/img/camera.png"
+        },
+        {
           "title": "SpringBoot学习",
-          "description": "SpringBoot常用的框架入门学习",
+          "description": "SpringBoot常用的框架入门学习，配套博客请访问博主的CSDN主页",
           "url": "https://github.com/haoliangjun-95/springboot-master",
           "image": "./static/img/springboot.png"
         }
@@ -314,7 +317,7 @@
       "items": [
         {
           "title": "photoprism",
-          "description": "个人摄影集使用的同款，通过docker即可部署",
+          "description": "个人摄影集借鉴了当前开源项目，通过docker即可部署",
           "url": "https://github.com/photoprism/photoprism",
           "image": "./static/img/camera.png"
         },

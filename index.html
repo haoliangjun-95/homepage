@@ -43,8 +43,9 @@
 	<meta name="twitter:image" content="https://www.haoliangjun.com/static/img/og-cover.jpg">
 
 	<script>
-		/* 首帧前确定明暗模式与印色，防止闪烁
-		   模式三态：auto（默认，按本地时间 6-18 点宣纸、其余夜墨）/ light / dark */
+		/* 首帧前确定明暗模式、已保存的意境与印色，防止闪烁
+		   模式三态：auto（默认，按本地时间 6-18 点宣纸、其余夜墨）/ light / dark
+		   未保存意境时先落兜底值，config.json 的 defaultScene 会在配置加载后应用 */
 		(function () {
 			try {
 				var pref = localStorage.getItem('mode');
