@@ -98,6 +98,163 @@
       "RF 28 F2.8"
     ]
   },
+  "timeline": [
+    {
+      "date": "2026.6.13",
+      "text": "搭建个人摄影集"
+    },
+    {
+      "date": "2026.6.12",
+      "text": "搭建微痕网站"
+    },
+    {
+      "date": "2026.6.11",
+      "text": "网站域名备案成功"
+    },
+    {
+      "date": "2026.6.6",
+      "text": "搭建个人博客"
+    },
+    {
+      "date": "2026.6.6",
+      "text": "搭建个人网站主页"
+    }
+  ],
+  "socialLinks": [
+    {
+      "type": "github",
+      "url": "https://github.com/haoliangjun-95",
+      "tip": "Github",
+      "popup": null
+    },
+    {
+      "type": "email",
+      "url": "mailto:haoliangjun_95@163.com",
+      "tip": "Mail",
+      "popup": null
+    },
+    {
+      "type": "wechat",
+      "url": "#",
+      "tip": "赞助",
+      "popup": "./static/img/wxzsm.webp"
+    }
+  ],
+  "categories": [
+    {
+      "name": "自建小站",
+      "icon": "site",
+      "items": [
+        {
+          "title": "微痕",
+          "description": "博主为微信读书软件定制开发的笔记增强管理工具",
+          "url": "https://weread.haoliangjun.com",
+          "image": "./static/img/wemark.png"
+        },
+        {
+          "title": "个人摄影集",
+          "description": "旅行过程中记录的碎片",
+          "url": "https://gallery.haoliangjun.com/",
+          "image": "./static/img/camera.png"
+        },
+        {
+          "title": "个人博客",
+          "description": "碎碎念，随笔分享",
+          "url": "https://blog.haoliangjun.com",
+          "image": "./static/img/logo.jpg"
+        },
+        {
+          "title": "CSDN博客",
+          "description": "早期写的Java技术博客",
+          "url": "https://blog.csdn.net/ming19951224",
+          "image": "./static/img/csdn.png"
+        }
+      ]
+    },
+    {
+      "name": "个人开源",
+      "icon": "project",
+      "items": [
+        {
+          "title": "homepage",
+          "description": "当前网站源代码，基于开源项目二次开发",
+          "url": "https://github.com/haoliangjun-95/homepage",
+          "image": "./static/img/homepage.png"
+        },
+        {
+          "title": "soloGallery",
+          "description": "个人摄影集源代码，相比开源的photoprism要更轻量化",
+          "url": "https://github.com/haoliangjun-95/weread-mark",
+          "image": "./static/img/camera.png"
+        },
+        {
+          "title": "SpringBoot学习",
+          "description": "SpringBoot常用的框架入门学习，配套博客请访问博主的CSDN主页",
+          "url": "https://github.com/haoliangjun-95/springboot-master",
+          "image": "./static/img/springboot.png"
+        }
+      ]
+    },
+    {
+      "name": "他山之石",
+      "icon": "github",
+      "items": [
+        {
+          "title": "photoprism",
+          "description": "个人摄影集借鉴了当前开源项目，通过docker即可部署",
+          "url": "https://github.com/photoprism/photoprism",
+          "image": "./static/img/camera.png"
+        },
+        {
+          "title": "halo",
+          "description": "个人博客同款",
+          "url": "https://github.com/halo-dev/halo",
+          "image": "./static/img/i1.png"
+        },
+        {
+          "title": "Pake",
+          "description": "可把网站打包成.exe或.dmg桌面端应用",
+          "url": "https://github.com/tw93/Pake",
+          "image": "./static/img/i2.png"
+        }
+      ]
+    }
+  ],
+  "analytics": {
+    "51la": {
+      "id": "KFqltKSkJgQTGD9l",
+      "ck": "KFqltKSkJgQTGD9l"
+    }
+  },
+  "sceneProfiles": {
+    "wangwei": {
+      "subRole": "全栈为业 · 山水为好"
+    },
+    "wangbo": {
+      "subRole": "全栈为业 · 秋水长天"
+    },
+    "libai": {
+      "subRole": "全栈为业 · 长风万里"
+    },
+    "meng": {
+      "subRole": "全栈为业 · 烟渚为栖"
+    },
+    "tao": {
+      "subRole": "全栈为业 · 东篱寄怀"
+    },
+    "du": {
+      "subRole": "全栈为业 · 山河为志"
+    },
+    "su": {
+      "subRole": "全栈为业 · 江海自适"
+    },
+    "xin": {
+      "subRole": "全栈为业 · 灯火寄侠"
+    },
+    "yi": {
+      "subRole": "全栈为业 · 藕花深处"
+    }
+  },
   "quotes": [
     {
       "text": "行到水穷处，坐看云起时。",
@@ -208,140 +365,6 @@
       "author": "李白《闻王昌龄左迁龙标遥有此寄》"
     }
   ],
-  "timeline": [
-    {
-      "date": "2026.6.13",
-      "text": "搭建个人摄影集"
-    },
-    {
-      "date": "2026.6.12",
-      "text": "搭建微痕网站"
-    },
-    {
-      "date": "2026.6.11",
-      "text": "网站域名备案成功"
-    },
-    {
-      "date": "2026.6.6",
-      "text": "搭建个人博客"
-    },
-    {
-      "date": "2026.6.6",
-      "text": "搭建个人网站主页"
-    }
-  ],
-  "socialLinks": [
-    {
-      "type": "github",
-      "url": "https://github.com/haoliangjun-95",
-      "tip": "Github",
-      "popup": null
-    },
-    {
-      "type": "email",
-      "url": "mailto:haoliangjun_95@163.com",
-      "tip": "Mail",
-      "popup": null
-    },
-    {
-      "type": "wechat",
-      "url": "#",
-      "tip": "赞助",
-      "popup": "./static/img/wxzsm.webp"
-    }
-  ],
-  "categories": [
-    {
-      "name": "自建小站",
-      "icon": "site",
-      "items": [
-        {
-          "title": "微痕",
-          "description": "博主为微信读书软件定制开发的笔记增强管理工具",
-          "url": "https://weread.haoliangjun.com",
-          "image": "./static/img/wemark.png"
-        },
-        {
-          "title": "个人摄影集",
-          "description": "旅行过程中记录的碎片",
-          "url": "https://gallery.haoliangjun.com/",
-          "image": "./static/img/camera.png"
-        },
-        {
-          "title": "个人博客",
-          "description": "碎碎念，随笔分享",
-          "url": "https://blog.haoliangjun.com",
-          "image": "./static/img/logo.jpg"
-        },
-        {
-          "title": "CSDN博客",
-          "description": "早期写的Java技术博客",
-          "url": "https://blog.csdn.net/ming19951224",
-          "image": "./static/img/csdn.png"
-        }
-      ]
-    },
-    {
-      "name": "个人开源",
-      "icon": "project",
-      "items": [
-        {
-          "title": "homepage",
-          "description": "当前网站源代码，基于开源项目二次开发",
-          "url": "https://github.com/haoliangjun-95/homepage",
-          "image": "./static/img/homepage.png"
-        },
-        {
-          "title": "微痕",
-          "description": "微痕网站源代码",
-          "url": "https://github.com/haoliangjun-95/weread-mark",
-          "image": "./static/img/wemark.png"
-        },
-        {
-          "title": "soloGallery",
-          "description": "个人摄影集源代码，相比开源的photoprism要更轻量化",
-          "url": "https://github.com/haoliangjun-95/weread-mark",
-          "image": "./static/img/camera.png"
-        },
-        {
-          "title": "SpringBoot学习",
-          "description": "SpringBoot常用的框架入门学习，配套博客请访问博主的CSDN主页",
-          "url": "https://github.com/haoliangjun-95/springboot-master",
-          "image": "./static/img/springboot.png"
-        }
-      ]
-    },
-    {
-      "name": "他山之石",
-      "icon": "github",
-      "items": [
-        {
-          "title": "photoprism",
-          "description": "个人摄影集借鉴了当前开源项目，通过docker即可部署",
-          "url": "https://github.com/photoprism/photoprism",
-          "image": "./static/img/camera.png"
-        },
-        {
-          "title": "halo",
-          "description": "个人博客同款",
-          "url": "https://github.com/halo-dev/halo",
-          "image": "./static/img/i1.png"
-        },
-        {
-          "title": "Pake",
-          "description": "可把网站打包成.exe或.dmg桌面端应用",
-          "url": "https://github.com/tw93/Pake",
-          "image": "./static/img/i2.png"
-        }
-      ]
-    }
-  ],
-  "analytics": {
-    "51la": {
-      "id": "KFqltKSkJgQTGD9l",
-      "ck": "KFqltKSkJgQTGD9l"
-    }
-  },
   "quotesMeng": [
     {
       "text": "野旷天低树，江清月近人。",
@@ -500,35 +523,6 @@
       "author": "辛弃疾《西江月·夜行黄沙道中》"
     }
   ],
-  "sceneProfiles": {
-    "wangwei": {
-      "subRole": "全栈为业 · 山水为好"
-    },
-    "wangbo": {
-      "subRole": "全栈为业 · 秋水长天"
-    },
-    "libai": {
-      "subRole": "全栈为业 · 长风万里"
-    },
-    "meng": {
-      "subRole": "全栈为业 · 烟渚为栖"
-    },
-    "tao": {
-      "subRole": "全栈为业 · 东篱寄怀"
-    },
-    "du": {
-      "subRole": "全栈为业 · 山河为志"
-    },
-    "su": {
-      "subRole": "全栈为业 · 江海自适"
-    },
-    "xin": {
-      "subRole": "全栈为业 · 灯火寄侠"
-    },
-    "yi": {
-      "subRole": "全栈为业 · 藕花深处"
-    }
-  },
   "quotesYi": [
     {
       "text": "常记溪亭日暮，沉醉不知归路。",
