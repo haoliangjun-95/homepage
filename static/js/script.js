@@ -300,7 +300,7 @@ function initModeToggle() {
 }
 
 /* 名言/诗句：按意境场景渲染（王维诗 / 王勃骈句） */
-/* 诗句：按意境场景渲染八位诗人的句子 */
+/* 诗句：按意境场景渲染九位诗人的句子 */
 var QUOTE_KEYS = {
   wangwei: 'quotes',
   wangbo: 'quotesWangbo',
@@ -431,11 +431,19 @@ function initSceneToggle() {
   if (!btn || !panel) {
     return;
   }
+  var wrap = btn.parentElement;
+  var hoverQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var mobileQuery = window.matchMedia('(max-width: 720px)');
+
+  /* 手机窗口只响应点击，不因悬停/聚焦自动展开 */
+  function canHoverOpen() {
+    return hoverQuery.matches && !mobileQuery.matches;
+  }
 
   function renderBtn() {
     var scene = root.dataset.scene || 'wangbo';
     btn.textContent = SCENE_NAMES[scene] || scene;
-    btn.setAttribute('aria-label', '意境：' + btn.textContent + '，点击选择');
+    btn.setAttribute('aria-label', '意境：' + btn.textContent + '，' + (canHoverOpen() ? '悬停选择' : '点击选择'));
     btn.title = btn.getAttribute('aria-label');
     /* 标签页标题随意境变化 */
     document.title = '皓亮君的主页 · ' + btn.textContent;
@@ -504,29 +512,45 @@ function initSceneToggle() {
     }
   });
 
-  /* 桌面（有悬停能力）：悬浮显示、离开隐藏；移动端保留点击开合 */
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    var wrap = btn.parentElement;
-    var hideTimer = null;
+  /* 宽屏桌面（有悬停能力）：悬浮显示、离开隐藏；手机窗口只保留点击开合 */
+  var hideTimer = null;
 
-    function showNow() {
-      window.clearTimeout(hideTimer);
-      openPanel();
+  function showNow() {
+    if (!canHoverOpen()) {
+      return;
     }
+    window.clearTimeout(hideTimer);
+    openPanel();
+  }
 
-    function hideSoon() {
-      window.clearTimeout(hideTimer);
-      hideTimer = window.setTimeout(closePanel, 260);
+  function hideSoon() {
+    if (!canHoverOpen()) {
+      return;
     }
+    window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(closePanel, 260);
+  }
 
-    wrap.addEventListener('mouseenter', showNow);
-    wrap.addEventListener('mouseleave', hideSoon);
-    /* 键盘聚焦同样可用 */
-    wrap.addEventListener('focusin', showNow);
-    wrap.addEventListener('focusout', hideSoon);
+  wrap.addEventListener('mouseenter', showNow);
+  wrap.addEventListener('mouseleave', hideSoon);
+  /* 键盘聚焦同样可用 */
+  wrap.addEventListener('focusin', showNow);
+  wrap.addEventListener('focusout', hideSoon);
 
-    btn.setAttribute('aria-label', '意境：' + btn.textContent + '，悬停选择');
-    btn.title = btn.getAttribute('aria-label');
+  function onInteractionModeChange() {
+    window.clearTimeout(hideTimer);
+    if (!canHoverOpen()) {
+      closePanel();
+    }
+    renderBtn();
+  }
+
+  if (hoverQuery.addEventListener) {
+    hoverQuery.addEventListener('change', onInteractionModeChange);
+    mobileQuery.addEventListener('change', onInteractionModeChange);
+  } else {
+    hoverQuery.addListener(onInteractionModeChange);
+    mobileQuery.addListener(onInteractionModeChange);
   }
 
   document.addEventListener('click', function (e) {

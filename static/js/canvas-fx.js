@@ -1,9 +1,7 @@
-/* 水墨粒子引擎：五位诗人意境的 Canvas 特效层
-   烟渚（江雾/月光碎纹/萤火/水鸟/鼠标水纹）
-   东篱（菊瓣/蝴蝶/鼠标散瓣）
-   望岳（云海/飞鸟/鼠标流云）
-   大江（波光/扁舟/鼠标波纹）
-   灯火（灯火摇曳/夜雾/孤雁/鼠标散灯） */
+/* 水墨粒子引擎：九位诗人意境的 Canvas 特效层
+   山水（云起/桂花）、落霞（秋水浮金）、江月（月光波光/秋雁）、烟渚（江雾/月光碎纹/萤火/水鸟）
+   东篱（菊瓣/蝴蝶/归鸟）、望岳（云海/飞鸟）、大江（波光/扁舟/浪沫）
+   灯火（灯火/夜雾/孤雁）、藕花（荷瓣/雨丝/鸥鹭） */
 var InkFX = (function () {
   var canvas = null;
   var ctx = null;
@@ -15,8 +13,7 @@ var InkFX = (function () {
   var fliers = [];
   var ripples = [];
   var mouse = { x: -9999, y: -9999, lx: -9999, ly: -9999, moved: 0 };
-  var lastFlierAt = 0;
-  var nextFlierIn = 0;
+  var flierSpecs = [];
   var rafId = 0;
   var sceneT0 = 0;
   var lastNow = 0;
@@ -27,39 +24,61 @@ var InkFX = (function () {
 
   /* 各意境的粒子配方（color 为宣纸模式，colorDark 为夜墨模式） */
   var CONFIGS = {
+    wangwei: {
+      /* 坐看云起时：自下而上浮起的山云；人闲桂花落：细小金桂飘落 */
+      fog: { count: 4, color: [146, 158, 152], colorDark: [176, 188, 182], rise: true, alpha: 0.055 },
+      petal: { count: 11, color: [226, 202, 142], colorDark: [218, 192, 128], size: [1.2, 2.4], speed: [7, 13], alpha: 0.42 }
+    },
+    wangbo: {
+      /* 秋水共长天一色：夕照落在水面上的碎金 */
+      glint: { count: 18, color: [232, 190, 136], colorDark: [236, 198, 148], zone: 'water', flow: 1 }
+    },
+    libai: {
+      /* 长风万里送秋雁：江面月色波光与掠过的雁阵 */
+      wind: { count: 6, color: [116, 132, 138], colorDark: [222, 234, 238] },
+      glint: { count: 20, color: [208, 222, 228], colorDark: [214, 228, 234], zone: 'water', flow: 1 },
+      fliers: [{ kind: 'goose', every: [28000, 52000], count: 3 }]
+    },
     meng: {
       fog: { count: 4, color: [138, 150, 150], colorDark: [170, 185, 183] },
       glint: { count: 24, color: [208, 218, 216], colorDark: [212, 226, 222], zone: 'water' },
       firefly: { count: 7, color: [226, 220, 178], colorDark: [232, 226, 182] },
-      flier: { kind: 'waterbird', every: [16000, 34000] },
+      fliers: [{ kind: 'waterbird', every: [16000, 34000] }],
       mouse: 'ripple'
     },
     tao: {
-      petal: { count: 15, color: [224, 198, 120], colorDark: [212, 184, 112] },
-      flier: { kind: 'butterfly', every: [20000, 42000] },
+      petal: { count: 15, color: [224, 198, 120], colorDark: [212, 184, 112], size: [2.4, 4.4], speed: [8, 17], alpha: 0.55 },
+      /* 采菊东篱下：落英与蝴蝶；山气日夕佳，飞鸟相与还：归鸟成双 */
+      fliers: [
+        { kind: 'butterfly', every: [20000, 42000] },
+        { kind: 'bird', every: [26000, 48000], count: 2 }
+      ],
       mouse: 'repel'
     },
     du: {
-      cloud: { count: 9, color: [158, 172, 182], colorDark: [150, 168, 180] },
-      flier: { kind: 'bird', every: [18000, 38000] },
+      cloud: { count: 10, color: [158, 172, 182], colorDark: [150, 168, 180] },
+      fliers: [{ kind: 'bird', every: [16000, 36000], count: 2 }],
       mouse: 'drift'
     },
     su: {
       glint: { count: 32, color: [212, 214, 206], colorDark: [216, 224, 220], zone: 'water', flow: 1 },
-      flier: { kind: 'boat', every: [34000, 60000] },
+      /* 大江东去，浪淘尽：江面顺流而下的浪沫 */
+      foam: { count: 16, color: [108, 124, 132], colorDark: [228, 236, 238] },
+      fliers: [{ kind: 'boat', every: [30000, 58000] }],
       mouse: 'ripple'
     },
     xin: {
-      lantern: { count: 20, color: [230, 180, 110], colorDark: [236, 188, 116] },
+      lantern: { count: 16, color: [230, 180, 110], colorDark: [236, 188, 116], size: [1.4, 3] },
       fog: { count: 3, color: [96, 102, 116], colorDark: [120, 112, 108] },
-      flier: { kind: 'goose', every: [24000, 48000] },
+      fliers: [{ kind: 'goose', every: [24000, 48000] }],
       mouse: 'repel'
     },
     yi: {
       petal: { count: 13, color: [226, 172, 182], colorDark: [216, 156, 170] },
       rain: { count: 26, color: [158, 164, 178], colorDark: [170, 178, 192] },
       glint: { count: 14, color: [222, 200, 208], colorDark: [224, 202, 210], zone: 'water' },
-      flier: { kind: 'egret', every: [20000, 42000] },
+      /* 争渡，争渡，惊起一滩鸥鹭：一滩鸥鹭成群落水惊起 */
+      fliers: [{ kind: 'egret', every: [18000, 34000], count: 3 }],
       mouse: 'ripple'
     }
   };
@@ -91,6 +110,8 @@ var InkFX = (function () {
       x: rnd(-0.1, 1.1) * W, y: rnd(0.25, 0.8) * H,
       w: rnd(0.22, 0.4) * W, h: rnd(0.04, 0.08) * H,
       vx: rnd(4, 10) * (Math.random() < 0.5 ? -1 : 1),
+      vy: c.rise ? -rnd(3, 8) : 0,
+      alpha: c.alpha || 0.05,
       phase: rnd(0, Math.PI * 2)
     };
   }
@@ -117,12 +138,16 @@ var InkFX = (function () {
 
   function makePetal(c) {
     var col = pal(c);
+    var minSize = (c.size && c.size[0]) || 2.5;
+    var maxSize = (c.size && c.size[1]) || 5;
+    var minSpeed = (c.speed && c.speed[0]) || 9;
+    var maxSpeed = (c.speed && c.speed[1]) || 20;
     return {
       type: 'petal', col: col,
       x: rnd(0, 1) * W, y: rnd(-0.2, 1) * H,
-      r: rnd(2.5, 5), vy: rnd(9, 20), sway: rnd(12, 30),
+      r: rnd(minSize, maxSize), vy: rnd(minSpeed, maxSpeed), sway: rnd(12, 30),
       rot: rnd(0, Math.PI * 2), vr: rnd(-0.8, 0.8),
-      phase: rnd(0, Math.PI * 2)
+      alpha: c.alpha || 0.5, phase: rnd(0, Math.PI * 2)
     };
   }
 
@@ -132,16 +157,18 @@ var InkFX = (function () {
       type: 'cloud', col: col,
       x: rnd(-0.1, 1.1) * W, y: rnd(0.3, 0.75) * H,
       r: rnd(50, 130), vx: rnd(3, 8) * (Math.random() < 0.5 ? -1 : 1),
-      depth: rnd(0.4, 1)
+      depth: rnd(0.4, 1), swell: rnd(4, 12), phase: rnd(0, Math.PI * 2)
     };
   }
 
   function makeLantern(c) {
     var col = pal(c);
+    var minSize = (c.size && c.size[0]) || 1.2;
+    var maxSize = (c.size && c.size[1]) || 2.6;
     return {
       type: 'lantern', col: col,
       x: rnd(0, 1) * W, y: rnd(0.2, 0.9) * H,
-      r: rnd(1.2, 2.6), phase: rnd(0, Math.PI * 2),
+      r: rnd(minSize, maxSize), phase: rnd(0, Math.PI * 2),
       tw: rnd(0.5, 1.4), bob: rnd(2, 6)
     };
   }
@@ -156,7 +183,29 @@ var InkFX = (function () {
     };
   }
 
-  var MAKERS = { fog: makeFog, glint: makeGlint, firefly: makeFirefly, petal: makePetal, cloud: makeCloud, lantern: makeLantern, rain: makeRain };
+  function makeFoam(c) {
+    var col = pal(c);
+    return {
+      type: 'foam', col: col,
+      x: rnd(-0.2, 1) * W, y: rnd(0.82, 0.97) * H,
+      len: rnd(22, 52), thickness: rnd(1.2, 2.4),
+      vx: rnd(12, 28), alpha: rnd(0.16, 0.34),
+      lift: rnd(1.5, 4), phase: rnd(0, Math.PI * 2)
+    };
+  }
+
+  function makeWind(c) {
+    var col = pal(c);
+    return {
+      type: 'wind', col: col,
+      x: rnd(0, 1.2) * W, y: rnd(0.16, 0.72) * H,
+      len: rnd(40, 110), curve: rnd(4, 12),
+      vx: -rnd(30, 65), alpha: rnd(0.06, 0.15),
+      thickness: rnd(0.8, 1.5), phase: rnd(0, Math.PI * 2)
+    };
+  }
+
+  var MAKERS = { fog: makeFog, glint: makeGlint, firefly: makeFirefly, petal: makePetal, cloud: makeCloud, lantern: makeLantern, rain: makeRain, foam: makeFoam, wind: makeWind };
 
   function buildParticles() {
     particles = [];
@@ -176,38 +225,53 @@ var InkFX = (function () {
         }
       }
     });
-    lastFlierAt = performance.now();
-    nextFlierIn = rnd(conf.flier.every[0], conf.flier.every[1]) * 0.4;
+    flierSpecs = [];
+    var specs = conf.fliers || (conf.flier ? [conf.flier] : []);
+    specs.forEach(function (spec) {
+      if (!spec || !spec.every) {
+        return;
+      }
+      flierSpecs.push({
+        kind: spec.kind,
+        every: spec.every,
+        count: Math.max(1, Math.round((spec.count || 1) * scale)),
+        lastAt: performance.now(),
+        nextIn: rnd(spec.every[0], spec.every[1]) * 0.2
+      });
+    });
   }
 
   /* ---------- 飞掠物 ---------- */
-  function spawnFlier(kind) {
-    var y0, amp, dur;
+  function spawnFlier(kind, delay) {
+    var y0, amp, dur, rise = 0;
     if (kind === 'waterbird') { y0 = rnd(0.6, 0.72); amp = rnd(0.02, 0.05); dur = rnd(16000, 24000); }
     else if (kind === 'butterfly') { y0 = rnd(0.4, 0.6); amp = rnd(0.06, 0.12); dur = rnd(20000, 30000); }
     else if (kind === 'bird') { y0 = rnd(0.18, 0.32); amp = rnd(0.03, 0.07); dur = rnd(14000, 22000); }
     else if (kind === 'boat') { y0 = rnd(0.8, 0.86); amp = rnd(0.004, 0.01); dur = rnd(40000, 64000); }
-    else if (kind === 'egret') { y0 = rnd(0.4, 0.54); amp = rnd(0.05, 0.1); dur = rnd(16000, 26000); }
+    else if (kind === 'egret') { y0 = rnd(0.62, 0.78); amp = rnd(0.03, 0.07); dur = rnd(16000, 26000); rise = rnd(0.1, 0.18); }
     else { y0 = rnd(0.14, 0.3); amp = rnd(0.03, 0.08); dur = rnd(18000, 28000); } /* goose */
     fliers.push({
-      kind: kind, t0: performance.now(), dur: dur,
-      y0: y0 * H, amp: amp * H, phase: rnd(0, Math.PI * 2),
+      kind: kind, t0: performance.now() + (delay || 0), dur: dur,
+      y0: y0 * H, rise: rise * H, amp: amp * H, phase: rnd(0, Math.PI * 2),
       size: kind === 'goose' ? rnd(16, 22) : (kind === 'boat' ? rnd(34, 46) : (kind === 'egret' ? rnd(14, 20) : rnd(10, 16)))
     });
   }
 
   function drawFlier(f, now) {
     var p = (now - f.t0) / f.dur;
+    if (p < 0) {
+      return true;
+    }
     if (p >= 1) {
       return false;
     }
     var x = -0.08 * W + p * 1.16 * W;
-    var y = f.y0 + Math.sin(p * Math.PI * 2 + f.phase) * f.amp;
+    var y = f.y0 - p * f.rise + Math.sin(p * Math.PI * 2 + f.phase) * f.amp;
     var alpha = p < 0.08 ? p / 0.08 : (p > 0.92 ? (1 - p) / 0.08 : 1);
-    alpha = Math.max(0, Math.min(1, alpha)) * 0.55;
+    alpha = Math.max(0, Math.min(1, alpha)) * (f.kind === 'egret' ? 0.68 : 0.55);
     var mist;
     if (f.kind === 'egret') {
-      mist = isDark() ? [222, 226, 224] : [246, 242, 232];
+      mist = isDark() ? [222, 226, 224] : [116, 128, 128];
     } else {
       mist = isDark() ? [200, 208, 206] : [70, 76, 74];
     }
@@ -301,17 +365,22 @@ var InkFX = (function () {
       var p = particles[i];
       if (p.type === 'fog') {
         p.x += p.vx * dt;
+        p.y += p.vy * dt;
         var y = p.y + Math.sin(t * 0.2 + p.phase) * 8;
         ctx.save();
         ctx.translate(p.x, y);
         ctx.scale(1, p.h / p.w);
         ctx.beginPath();
-        ctx.fillStyle = 'rgba(' + p.col[0] + ',' + p.col[1] + ',' + p.col[2] + ',0.05)';
+        ctx.fillStyle = 'rgba(' + p.col[0] + ',' + p.col[1] + ',' + p.col[2] + ',' + p.alpha + ')';
         ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
         if (p.x < -p.w) { p.x = W + p.w * 0.5; }
         if (p.x > W + p.w) { p.x = -p.w * 0.5; }
+        if (p.vy && p.y < -p.h) {
+          p.y = H + p.h;
+          p.x = rnd(-0.1, 1.1) * W;
+        }
       } else if (p.type === 'glint') {
         p.x += p.vx * dt;
         p.y += p.vy * dt;
@@ -344,7 +413,7 @@ var InkFX = (function () {
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
         ctx.beginPath();
-        ctx.fillStyle = 'rgba(' + p.col[0] + ',' + p.col[1] + ',' + p.col[2] + ',0.5)';
+        ctx.fillStyle = 'rgba(' + p.col[0] + ',' + p.col[1] + ',' + p.col[2] + ',' + p.alpha + ')';
         ctx.ellipse(0, 0, p.r, p.r * 0.45, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
@@ -358,9 +427,11 @@ var InkFX = (function () {
           vx += Math.max(-14, Math.min(14, (mouse.x - W / 2) * 0.02)) * p.depth;
         }
         p.x += vx * dt;
+        var cy = p.y + Math.sin(t * 0.12 + p.phase) * p.swell;
+        var cr = p.r * (1 + Math.sin(t * 0.1 + p.phase) * 0.03);
         ctx.beginPath();
         ctx.fillStyle = 'rgba(' + p.col[0] + ',' + p.col[1] + ',' + p.col[2] + ',' + (0.05 + p.depth * 0.035) + ')';
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.arc(p.x, cy, cr, 0, Math.PI * 2);
         ctx.fill();
         if (p.x < -p.r * 2) { p.x = W + p.r; }
         if (p.x > W + p.r * 2) { p.x = -p.r; }
@@ -376,6 +447,38 @@ var InkFX = (function () {
         if (p.y > H + 24 || p.x < -24) {
           p.y = rnd(-0.15, -0.02) * H;
           p.x = rnd(0, 1.15) * W;
+        }
+      } else if (p.type === 'wind') {
+        p.x += p.vx * dt;
+        var wy = p.y + Math.sin(t * 0.4 + p.phase) * 4;
+        ctx.save();
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(' + p.col[0] + ',' + p.col[1] + ',' + p.col[2] + ',' + p.alpha + ')';
+        ctx.lineWidth = p.thickness;
+        ctx.lineCap = 'round';
+        ctx.moveTo(p.x, wy);
+        ctx.quadraticCurveTo(p.x + p.len * 0.5, wy - p.curve, p.x + p.len, wy + 0.5);
+        ctx.stroke();
+        ctx.restore();
+        if (p.x + p.len < -20) {
+          p.x = W + rnd(0, W * 0.3);
+          p.y = rnd(0.16, 0.72) * H;
+        }
+      } else if (p.type === 'foam') {
+        p.x += p.vx * dt;
+        var fy = p.y + Math.sin(t * 0.7 + p.phase) * p.lift;
+        ctx.save();
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(' + p.col[0] + ',' + p.col[1] + ',' + p.col[2] + ',' + p.alpha + ')';
+        ctx.lineWidth = p.thickness;
+        ctx.lineCap = 'round';
+        ctx.moveTo(p.x, fy);
+        ctx.quadraticCurveTo(p.x + p.len * 0.5, fy - 2.2, p.x + p.len, fy + 0.6);
+        ctx.stroke();
+        ctx.restore();
+        if (p.x > W + p.len) {
+          p.x = -p.len - rnd(0, W * 0.12);
+          p.y = rnd(0.82, 0.97) * H;
         }
       } else if (p.type === 'lantern') {
         var dlx = p.x - mouse.x, dly = p.y - mouse.y;
@@ -424,10 +527,15 @@ var InkFX = (function () {
     }
 
     /* 飞掠物 */
-    if (now - lastFlierAt > nextFlierIn) {
-      lastFlierAt = now;
-      nextFlierIn = rnd(conf.flier.every[0], conf.flier.every[1]);
-      spawnFlier(conf.flier.kind);
+    for (var si = 0; si < flierSpecs.length; si++) {
+      var spec = flierSpecs[si];
+      if (now - spec.lastAt > spec.nextIn) {
+        spec.lastAt = now;
+        spec.nextIn = rnd(spec.every[0], spec.every[1]);
+        for (var ci = 0; ci < spec.count; ci++) {
+          spawnFlier(spec.kind, ci * rnd(600, 1400));
+        }
+      }
     }
     for (var fi = fliers.length - 1; fi >= 0; fi--) {
       if (!drawFlier(fliers[fi], now)) {
@@ -465,7 +573,7 @@ var InkFX = (function () {
     rafId = requestAnimationFrame(tick);
   }
 
-  /* 无 Canvas 配方的意境（王维/王勃/李白）停止空转循环，只清一次画布 */
+  /* 当前意境没有配方或系统关闭动效时停止空转循环，只清一次画布 */
   function stopLoop() {
     if (rafId) {
       cancelAnimationFrame(rafId);

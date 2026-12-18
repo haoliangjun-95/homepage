@@ -791,7 +791,10 @@ html[data-mode="dark"] .ink-moon::after {
   animation: birdFlap 1.15s ease-in-out infinite alternate;
 }
 
-.bird.b1 { animation-duration: 95s; }
+.bird.b1 {
+  animation-duration: 95s;
+  animation-delay: -24s;
+}
 
 .bird.b2 {
   width: 36px;
@@ -865,6 +868,7 @@ html[data-scene="wangbo"] .ink-motes {
   inset: 0;
   z-index: -2;
   pointer-events: none;
+  overflow: hidden;
   background: linear-gradient(180deg,
     rgba(176, 196, 214, 0.14) 0%,
     rgba(196, 206, 214, 0.05) 32%,
@@ -889,6 +893,64 @@ html[data-scene="wangbo"][data-mode="dark"] .scene-sky {
 @keyframes skyBreath {
   from { opacity: 0.78; }
   to { opacity: 1; }
+}
+
+/* 落霞：把共用流云染成暖霞，并让晚霞云带在暮色里缓慢游动 */
+html[data-scene="wangbo"] .cloud {
+  background: radial-gradient(ellipse at center,
+    rgba(226, 146, 96, 0.16) 0%,
+    rgba(198, 108, 82, 0.075) 46%,
+    transparent 72%);
+}
+
+html[data-scene="wangbo"][data-mode="dark"] .cloud {
+  background: radial-gradient(ellipse at center,
+    rgba(216, 128, 128, 0.15) 0%,
+    rgba(144, 104, 132, 0.07) 46%,
+    transparent 72%);
+}
+
+html[data-scene="wangbo"] .cloud.c1 {
+  top: 16%;
+  height: 11vh;
+  animation-duration: 78s;
+}
+
+html[data-scene="wangbo"] .cloud.c2 {
+  top: 29%;
+  height: 9vh;
+  animation-duration: 104s;
+}
+
+html[data-scene="wangbo"] .cloud.c3 {
+  top: 40%;
+  height: 7vh;
+  animation-duration: 132s;
+}
+
+/* 落霞：天际霞光缓缓流动，映在秋水上 */
+html[data-scene="wangbo"] .scene-sky::before {
+  content: "";
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  bottom: 6%;
+  height: 46vh;
+  background:
+    radial-gradient(46% 74% at 38% 78%, rgba(238, 160, 98, 0.18), transparent 72%),
+    radial-gradient(38% 60% at 72% 70%, rgba(212, 116, 98, 0.12), transparent 72%);
+  animation: wbDuskGlow 16s ease-in-out infinite alternate;
+}
+
+html[data-mode="dark"][data-scene="wangbo"] .scene-sky::before {
+  background:
+    radial-gradient(46% 74% at 38% 78%, rgba(218, 132, 112, 0.16), transparent 72%),
+    radial-gradient(38% 60% at 72% 70%, rgba(150, 104, 134, 0.11), transparent 72%);
+}
+
+@keyframes wbDuskGlow {
+  from { transform: translateX(-2%) scaleY(0.96); opacity: 0.72; }
+  to { transform: translateX(2%) scaleY(1.05); opacity: 1; }
 }
 
 /* 落霞场景的碎金光点（水面浮金） */
@@ -1035,6 +1097,7 @@ html[data-scene="libai"] .mote:nth-child(even) {
   z-index: -1;
   pointer-events: none;
   animation: sailVoyage 170s linear infinite;
+  animation-delay: -55s;
 }
 
 .sail-hull { fill: rgba(var(--ink-mist), 0.55); }
@@ -1074,6 +1137,7 @@ html[data-scene="libai"] .mote:nth-child(even) {
   z-index: -1;
   pointer-events: none;
   animation: craneGlide 110s ease-in-out infinite;
+  animation-delay: -18s;
 }
 
 .crane-wing-up,
@@ -1646,6 +1710,14 @@ html[data-mode="dark"] .scn-moonpath::before {
   background: repeating-linear-gradient(180deg, rgba(236, 228, 204, 0.2) 0 1.5px, transparent 1.5px 9px);
 }
 
+/* 孟浩然：江清月近人，浅月下方落成一条水中月影 */
+.scn-moonpath-meng {
+  right: calc(13% - 3px);
+  top: calc(16% + 94px);
+  width: 76px;
+  background: linear-gradient(180deg, rgba(var(--ink-mist), 0.24), rgba(var(--ink-mist), 0.08) 58%, transparent);
+}
+
 /* 陶渊明：东篱菊丛 */
 .scn-fence {
   left: 2%;
@@ -1700,6 +1772,30 @@ html[data-mode="dark"] .scn-fence .fence-mum {
 
 html[data-mode="dark"] .scn-peak {
   background: radial-gradient(circle, rgba(226, 202, 150, 0.3), rgba(226, 202, 150, 0.1) 45%, transparent 70%);
+}
+
+/* 望岳：山巅晨光向四周缓缓转动，云海在下方翻涌 */
+.scn-peak::before {
+  content: "";
+  position: absolute;
+  inset: -72px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg,
+    rgba(226, 198, 138, 0.2) 0deg 3deg,
+    transparent 3deg 18deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 0 34%, #000 58%, transparent 78%);
+  mask-image: radial-gradient(circle, transparent 0 34%, #000 58%, transparent 78%);
+  animation: peakRays 32s linear infinite;
+}
+
+html[data-mode="dark"] .scn-peak::before {
+  background: repeating-conic-gradient(from 0deg,
+    rgba(226, 202, 150, 0.18) 0deg 3deg,
+    transparent 3deg 18deg);
+}
+
+@keyframes peakRays {
+  to { transform: rotate(360deg); }
 }
 
 @keyframes peakBreath {
@@ -1772,6 +1868,65 @@ html[data-mode="dark"] .scn-peak {
   }
 }
 
+/* 灯火阑珊：城郭上方悬一串灯火，随夜风轻摇、明灭 */
+.scn-lanterns {
+  left: 50%;
+  bottom: 150px;
+  width: min(420px, 88vw);
+  height: 120px;
+  transform: translateX(-50%);
+}
+
+.scn-lanterns .lantern-rope {
+  fill: none;
+  stroke: rgba(var(--ink-mist), 0.35);
+  stroke-width: 1.2;
+}
+
+.scn-lanterns .lantern {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: lanternSway 4.8s ease-in-out infinite alternate;
+}
+
+.scn-lanterns .l1 .lantern { animation-delay: -0.6s; animation-duration: 5.1s; }
+.scn-lanterns .l2 .lantern { animation-delay: -1.8s; animation-duration: 4.4s; }
+.scn-lanterns .l3 .lantern { animation-delay: -2.9s; animation-duration: 5.8s; }
+.scn-lanterns .l4 .lantern { animation-delay: -1.2s; animation-duration: 4.7s; }
+.scn-lanterns .l5 .lantern { animation-delay: -3.4s; animation-duration: 5.4s; }
+
+.scn-lanterns .lantern-cord,
+.scn-lanterns .lantern-tassel {
+  fill: none;
+  stroke: rgba(var(--ink-mist), 0.55);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.scn-lanterns .lantern-body {
+  fill: rgba(230, 176, 104, 0.88);
+}
+
+html[data-mode="dark"] .scn-lanterns .lantern-body {
+  fill: rgba(236, 184, 112, 0.92);
+}
+
+.scn-lanterns .lantern-glow {
+  fill: rgba(232, 172, 96, 0.16);
+  animation: wallLight 4.2s ease-in-out infinite alternate;
+}
+
+.scn-lanterns .l1 .lantern-glow { animation-delay: -0.9s; animation-duration: 3.6s; }
+.scn-lanterns .l2 .lantern-glow { animation-delay: -1.6s; animation-duration: 4.8s; }
+.scn-lanterns .l3 .lantern-glow { animation-delay: -2.2s; animation-duration: 3.9s; }
+.scn-lanterns .l4 .lantern-glow { animation-delay: -0.4s; animation-duration: 5.2s; }
+.scn-lanterns .l5 .lantern-glow { animation-delay: -2.8s; animation-duration: 4.1s; }
+
+@keyframes lanternSway {
+  from { transform: rotate(-2.2deg); }
+  to { transform: rotate(2.2deg); }
+}
+
 /* 李清照：藕花荷塘 */
 .scn-lotus {
   left: 3%;
@@ -1812,6 +1967,28 @@ html[data-mode="dark"] .scn-peak {
   stroke: none;
 }
 
+/* 争渡：小舟划过藕花深处，舟尾水纹一圈圈荡开 */
+.scn-lotus .lotus-wake {
+  stroke: rgba(var(--ink-mist), 0.35);
+  stroke-width: 1.2;
+}
+
+.scn-lotus .lotus-wake ellipse {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: lotusWake 5.2s ease-in-out infinite alternate;
+}
+
+.scn-lotus .lotus-wake ellipse:nth-child(2) {
+  animation-delay: -1.6s;
+  animation-duration: 6.2s;
+}
+
+@keyframes lotusWake {
+  from { opacity: 0.3; transform: scaleX(0.92); }
+  to { opacity: 0.7; transform: scaleX(1.08); }
+}
+
 html[data-mode="dark"] .scn-lotus .lotus-leaves {
   fill: rgba(150, 172, 146, 0.22);
 }
@@ -1823,6 +2000,8 @@ html[data-mode="dark"] .scn-lotus .lotus-bloom {
 /* 江浪速度按意境分化：湍急 vs 舒缓 */
 html[data-scene="su"] .wv-back { animation-duration: 24s; }
 html[data-scene="su"] .wv-front { animation-duration: 14s; }
+html[data-scene="libai"] .wv-back { animation-duration: 31s; }
+html[data-scene="libai"] .wv-front { animation-duration: 18s; }
 html[data-scene="du"] .wv-back { animation-duration: 26s; }
 html[data-scene="du"] .wv-front { animation-duration: 15s; }
 html[data-scene="meng"] .wv-back { animation-duration: 46s; }
@@ -1905,13 +2084,14 @@ html[data-scene="xin"] .water-reflect::after {
   top: 0;
   width: 96px;
   animation: duckFly 150s linear infinite;
+  animation-delay: -45s;
 }
 
 .duck-shape {
   fill: rgba(140, 84, 62, 0.6);
   transform-box: fill-box;
-  transform-origin: 50% 60%;
-  animation: duckBob 4.6s ease-in-out infinite alternate;
+  transform-origin: 50% 50%;
+  animation: duckWing 1.35s ease-in-out infinite alternate;
 }
 
 html[data-mode="dark"] .duck-shape {
@@ -1928,9 +2108,9 @@ html[data-mode="dark"] .duck-shape {
   100% { transform: translate(108vw, 16vh); }
 }
 
-@keyframes duckBob {
+@keyframes duckWing {
   from { transform: translateY(0) scaleY(1); }
-  to { transform: translateY(-0.8px) scaleY(0.92); }
+  to { transform: translateY(-0.6px) scaleY(0.78); }
 }
 
 /* 芦苇 */
@@ -1978,6 +2158,11 @@ html[data-mode="dark"] .duck-shape {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
+}
+
+/* hidden 属性需要显式覆盖上面的 display: grid */
+.scene-panel[hidden] {
+  display: none;
 }
 
 .scene-panel:not([hidden]) {
